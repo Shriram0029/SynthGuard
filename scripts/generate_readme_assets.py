@@ -95,7 +95,7 @@ def render_hero(t: dict[str, str]) -> str:
 def render_architecture(t: dict[str, str]) -> str:
     layers = [
         ("L1 · DOCUMENT FORENSICS", "layer1/", "OpenCV · scikit-image · ExifTool", "0.25", t["cyan"]),
-        ("L2 & L3 · OSINT & GRAPH", "layer2and3/", "Tavily · Neo4j · Claude Analyzer", "0.50", t["emerald"]),
+        ("L2 &amp; L3 · OSINT &amp; GRAPH", "layer2and3/", "Tavily · Neo4j · Claude Analyzer", "0.50", t["emerald"]),
         ("L4 · BEHAVIORAL BIOMETRICS", "layer4/", "Scikit-learn · Adaptive Anomaly", "0.15", t["amber"]),
         ("L5 · CONSORTIUM LEDGER", "layer5/", "Solidity · Hardhat · Web3.py", "0.10", t["cyan"]),
     ]
