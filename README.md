@@ -1,225 +1,120 @@
-############################################################
-# 🔐 SynthGuard — AI-Powered Synthetic Identity Fraud System🔐
-############################################################
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/banners/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/banners/hero-light.svg" />
+    <img alt="SynthGuard — Cyber Intelligence and AI Security" src="./assets/readme/banners/hero-light.svg" width="100%" />
+  </picture>
+</p>
 
-project:
-  name: SynthGuard
-  tagline: "AI can fake identities. SynthGuard proves real human history."
-  description: >
-    SynthGuard is a multi-layer AI-powered system designed to detect synthetic
-    identity fraud by validating identity depth rather than just document validity.
-    It integrates document forensics, OSINT intelligence, graph analytics,
-    behavioral biometrics, and blockchain-based trust into a unified verification framework.
-  domain: FinTech / Cybersecurity
-  architecture: 5-layer parallel scoring system with weighted orchestration
-  verdicts:
-    verified: "90-100"
-    manual_review: "50-89"
-    reject: "0-49"
+---
 
-############################################################
-# 🎛️ Orchestrator — Central Control Engine🎛️
-############################################################
+## Overview & Problem Statement
 
-orchestrator:
-  description: >
-    Central orchestration engine that triggers all layers in parallel,
-    collects their scores, applies weighted fusion, and produces the final verdict.
-  weights:
-    layer1_document_forensics: 0.25
-    layer2_3_identity_depth: 0.50
-    layer4_behavioral: 0.15
-    layer5_blockchain: 0.10
-  execution:
-    command: "python orchestrator/run.py --session_id <SESSION_ID>"
-    output: "Final verdict with layer-wise scores"
+**SynthGuard** is a multi-layer AI and cybersecurity system designed to detect **synthetic identity fraud** by evaluating identity depth, behavioral authenticity, and cross-platform trust rather than relying solely on static document checks.
 
-############################################################
-# 🧱 Layers — Multi-Layer Defense Architecture🧱
-############################################################
+Modern synthetic identities combine fabricated or AI-generated documents with plausible personal attributes. SynthGuard addresses this by orchestrating five verification layers in parallel and fusing their outputs into a single weighted risk verdict:
 
-layers:
+- **Verified (`90–100`):** Strong multi-layer consistency across document, OSINT, graph, behavioral, and ledger signals.
+- **Manual Review (`50–89`):** Mixed or inconclusive signals requiring human analyst inspection.
+- **Reject (`0–49`):** High-risk indicators of synthetic or tampered identity attributes.
 
-  ##########################################################
-  # 🧾 Layer 1 — Document Forensics🧾
-  ##########################################################
-  layer1:
-    name: Document Forensics
-    purpose: Detect AI-generated or tampered identity documents.
-    input:
-      - id_image_path
-    output:
-      - document_authenticity_score_0_100
-    description: >
-      Analyzes EXIF metadata, pixel-level inconsistencies, structural patterns,
-      and AI artifacts to determine how the document was created.
-    tech:
-      - Python
-      - OpenCV
-      - scikit-image
-      - ExifTool
-    execution:
-      command: "python layer1_forensics/run.py --image data/id.jpg"
-      returns: "JSON with document_authenticity_score"
+---
 
-  ##########################################################
-  # 🌐 Layer 2 — OSINT Intelligence🌐
-  ##########################################################
-  layer2:
-    name: OSINT Intelligence
-    purpose: Discover digital footprint and temporal depth of identity.
-    input:
-      - name
-      - email
-      - phone
-      - usernames
-    output:
-      - osint_signals
-    description: >
-      Uses open-source intelligence to find where and when an identity appeared
-      online, helping estimate digital age and consistency.
-    tech:
-      - Python
-      - Tavily API
-    execution:
-      command: >
-        python layer2_osint/run.py
-        --name "John Doe"
-        --email john@example.com
-        --phone "+911234567890"
-      returns: "JSON with footprint signals and first_seen timestamps"
+## System Architecture
 
-  ##########################################################
-  # 🕸️ Layer 3 — Graph Identity Depth🕸️
-  ##########################################################
-  layer3:
-    name: Graph Identity Depth
-    purpose: Measure relationship depth across identity attributes.
-    input:
-      - osint_signals
-      - identity_attributes
-    output:
-      - identity_depth_score_0_100
-    description: >
-      Builds a relationship graph between email, phone, address, and IDs,
-      and analyzes density and temporal continuity to distinguish real vs synthetic identities.
-    tech:
-      - Python
-      - Neo4j
-    execution:
-      command: "python layer3_graph/run.py --session_id <SESSION_ID>"
-      returns: "JSON with identity_depth_score and graph metrics"
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/architecture/system-architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/architecture/system-architecture-light.svg" />
+    <img alt="SynthGuard 5-Layer System Architecture" src="./assets/readme/architecture/system-architecture-light.svg" width="100%" />
+  </picture>
+</p>
 
-  ##########################################################
-  # 🧍 Layer 4 — Behavioral Biometrics🧍
-  ##########################################################
-  layer4:
-    name: Behavioral Biometrics
-    purpose: Distinguish real humans from bots during onboarding.
-    input:
-      - mouse_events
-      - keystroke_events
-      - navigation_events
-      - timing_data
-    output:
-      - behavioral_authenticity_score_0_100
-    description: >
-      Captures live interaction patterns and analyzes rhythm, randomness,
-      speed, and hesitation to detect automated or scripted behavior.
-    tech:
-      - JavaScript (event capture)
-      - Python
-      - Scikit-learn
-    execution:
-      capture_endpoint: "POST /behavior/capture"
-      score_command: "python layer4_behavior/run.py --session_id <SESSION_ID>"
-      returns: "JSON with behavioral_authenticity_score"
+---
 
-  ##########################################################
-  # 🔗 Layer 5 — Blockchain Trust Verification🔗
-  ##########################################################
-  layer5:
-    name: Blockchain Trust Verification
-    purpose: Prevent reuse of synthetic identities across platforms.
-    input:
-      - hashed_identity_fingerprint
-    output:
-      - consortium_trust_score_0_100
-    description: >
-      Checks and updates a consortium blockchain ledger to ensure fraud history
-      is immutable and shared across institutions.
-    tech:
-      - Solidity
-      - Web3.py
-      - Polygon/Ethereum Testnet
-    execution:
-      command: "python layer5_blockchain/run.py --hash <IDENTITY_HASH>"
-      returns: "JSON with trust_score and flagged_status"
+## End-to-End Verification Workflow
 
-############################################################
-# 🔌 API Layer🔌
-############################################################
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/workflows/verification-workflow-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/workflows/verification-workflow-light.svg" />
+    <img alt="SynthGuard End-to-End Verification Workflow" src="./assets/readme/workflows/verification-workflow-light.svg" width="100%" />
+  </picture>
+</p>
 
-api:
-  base_url: "http://localhost:8000"
-  endpoints:
-    verify: "POST /verify"
-    behavior_capture: "POST /behavior/capture"
-    scores: "GET /score/{session_id}"
-    verdict: "GET /verdict/{session_id}"
+---
 
-############################################################
-# 🚀 Deployment🚀
-############################################################
+## Module-by-Module Technical Deep Dive
 
-deployment:
-  backend:
-    command: "python app.py"
-  frontend:
-    command: "open frontend/index.html"
-  graph_db:
-    command: "neo4j start"
-  blockchain:
-    command: "npx hardhat node"
+| Layer / Service | Directory | Responsibility & Key Implementation | Weight |
+| :--- | :--- | :--- | :---: |
+| **Central Orchestrator** | [`orchestrator/`](orchestrator/README.md) | Dispatches layer requests via [`layer_clients.py`](orchestrator/layer_clients.py) and computes weighted fusion in [`scoring_engine.py`](orchestrator/scoring_engine.py). | — |
+| **Layer 1 — Document Forensics** | [`layer1/`](layer1/README.md) | Analyzes uploaded identity images for EXIF metadata, pixel-level inconsistencies, and tampering in [`layer1/app.py`](layer1/app.py). | `0.25` |
+| **Layer 2 & 3 — OSINT & Graph Depth** | [`layer2and3/`](layer2and3/README.md) | Discovers digital footprint via [`osint_engine.py`](layer2and3/backend/osint_engine.py), builds identity relationship graphs in [`graph_engine.py`](layer2and3/backend/graph_engine.py), and flags anomalies in [`red_flags.py`](layer2and3/backend/red_flags.py). | `0.50` |
+| **Layer 4 — Behavioral Biometrics** | [`layer4/`](layer4/README.md) | Captures interaction timing/events via [`behavioral_data_collector.py`](layer4/behavioral_data_collector.py) and evaluates bot/human patterns in [`auth_system/`](layer4/auth_system/README.md). | `0.15` |
+| **Layer 5 — Consortium Ledger** | [`layer5/`](layer5/README.md) | Records and queries hashed identity fingerprints via [`SynthGuardConsortium.sol`](layer5/contracts/SynthGuardConsortium.sol) and [`blockchain_service.py`](layer5/backend/blockchain_service.py). | `0.10` |
+| **Frontend Dashboard** | [`frontend/`](frontend/README.md) | React + Vite interface with [`IdentityForm.jsx`](frontend/src/components/IdentityForm.jsx), [`DocumentUpload.jsx`](frontend/src/components/DocumentUpload.jsx), [`GraphVisualizer.jsx`](frontend/src/components/GraphVisualizer.jsx), and [`VerdictDisplay.jsx`](frontend/src/components/VerdictDisplay.jsx). | — |
 
-############################################################
-# 📂 Project Structure📂
-############################################################
+---
 
-project_structure:
-  - layer1_forensics/
-  - layer2_osint/
-  - layer3_graph/
-  - layer4_behavior/
-  - layer5_blockchain/
-  - orchestrator/
-  - api/
-  - frontend/
-  - docs/
+## Technology Ecosystem
 
-############################################################
-# 🌍 Impact🌍
-############################################################
+- **AI / ML & Forensics:** Python, OpenCV, scikit-image, Scikit-learn, ExifTool, Claude Analyzer
+- **OSINT & Graph Intelligence:** Tavily API, Neo4j
+- **Backend & Orchestration:** Python, FastAPI / Flask (`app.py`)
+- **Frontend:** React, Vite, JavaScript (`useBehavioralTracking.js`)
+- **Blockchain & Smart Contracts:** Solidity (`SynthGuardConsortium.sol`), Hardhat, Web3.py
 
-impact:
-  - "Blocks synthetic identities at onboarding"
-  - "Reduces financial fraud losses"
-  - "Builds cross-platform digital trust"
+---
 
-############################################################
-# 🔮 Future Scope🔮
-############################################################
+## Repository Structure
 
-future_scope:
-  - "Government DB integration (Aadhaar/PAN)"
-  - "Nationwide fraud consortium"
-  - "Continuous learning AI models"
-  - "Production-scale deployment"
+```text
+SynthGuard/
+├── frontend/               # React + Vite web dashboard
+├── orchestrator/           # Central scoring & parallel layer dispatch
+├── layer1/                 # Document forensics service
+├── layer2and3/             # OSINT intelligence & Neo4j graph identity depth
+├── layer4/                 # Behavioral biometrics & adaptive anomaly detection
+├── layer5/                 # Solidity consortium contract & Web3 service
+├── assets/readme/          # Theme-aware documentation SVGs
+├── scripts/                # Documentation SVG generator
+└── docs/                   # Maintainer documentation
+```
 
-############################################################
-# 🤝 Team🤝
-############################################################
+---
 
-team:
-  name: Team PatientZero
-  institution: Rajalakshmi Engineering College, Chennai
+## Installation & Execution
+
+> **Note:** Configure local `.env` files from `.env.example` templates before running services. Never commit real API keys or credentials.
+
+```powershell
+# 1. Start the Central Orchestrator
+cd orchestrator
+pip install -r requirements.txt
+python app.py
+
+# 2. Start the React Frontend (in a separate terminal)
+cd frontend
+npm install
+npm run dev
+```
+
+Refer to each layer's `README.md` ([`layer1/`](layer1/README.md), [`layer2and3/`](layer2and3/README.md), [`layer4/`](layer4/README.md), [`layer5/`](layer5/README.md)) for service-specific startup instructions.
+
+### Orchestrator API Endpoints
+
+| Method | Route | Purpose |
+| :--- | :--- | :--- |
+| `POST` | `/verify` | Submit identity payload and trigger multi-layer verification |
+| `POST` | `/behavior/capture` | Capture behavioral biometric interaction events |
+| `GET` | `/score/{session_id}` | Retrieve layer-wise scores for an active session |
+| `GET` | `/verdict/{session_id}` | Retrieve final weighted verdict (`Verified` / `Manual Review` / `Reject`) |
+
+---
+
+## Security, Privacy & Responsible Usage
+
+- **Human-in-the-Loop:** Automated risk scores and verdicts are decision-support indicators and require human review before taking account or legal action.
+- **Data Minimization:** Layer 5 stores hashed identity fingerprints rather than raw PII on the consortium ledger.
+- **Scope & Limitations:** This repository is a research/engineering prototype; no regulatory compliance (e.g., GDPR, SOC 2, ISO 27001) is claimed.
