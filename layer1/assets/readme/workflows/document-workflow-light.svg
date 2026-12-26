@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-labelledby="l1w-t l1w-d">
+  <title id="l1w-t">Layer 1 Document Processing Workflow</title>
+  <desc id="l1w-d">Upload, validation, Indian document check, 7-module forensics, and JSON response.</desc>
+  <defs><style>
+    .wt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; }
+    .wh { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-weight: 700; }
+    .ws { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; }
+  </style></defs>
+  <rect width="1200" height="180" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+  <g transform="translate(24, 28)">
+    <rect width="248" height="124" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="16" y="30" class="wt" fill="#0284C7">1. UPLOAD &amp; DECODE</text>
+    <text x="16" y="64" class="wh" fill="#0F172A">cv2.imdecode</text>
+    <text x="16" y="92" class="ws" fill="#475569">400 if empty / missing</text>
+  </g>
+  <line x1="272" y1="90" x2="316" y2="90" stroke="#0284C7" stroke-width="2" />
+  <g transform="translate(316, 28)">
+    <rect width="260" height="124" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="16" y="30" class="wt" fill="#0369A1">2. DOC CHECK</text>
+    <text x="16" y="64" class="wh" fill="#0F172A">Confidence ≥ 50?</text>
+    <text x="16" y="92" class="ws" fill="#475569">Non-Indian → score 0</text>
+  </g>
+  <line x1="576" y1="90" x2="620" y2="90" stroke="#0369A1" stroke-width="2" />
+  <g transform="translate(620, 28)">
+    <rect width="260" height="124" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="16" y="30" class="wt" fill="#4F46E5">3. 7-MODULE RUN</text>
+    <text x="16" y="64" class="wh" fill="#0F172A">Weighted Fusion</text>
+    <text x="16" y="92" class="ws" fill="#475569">min(100, score × 1.15)</text>
+  </g>
+  <line x1="880" y1="90" x2="924" y2="90" stroke="#4F46E5" stroke-width="2" />
+  <g transform="translate(924, 28)">
+    <rect width="252" height="124" rx="8" fill="#FFFFFF" stroke="#059669" />
+    <text x="16" y="30" class="wt" fill="#059669">4. RESPONSE</text>
+    <text x="16" y="64" class="wh" fill="#0F172A">Verdict + Risk</text>
+    <text x="16" y="92" class="ws" fill="#475569">Low / Med / High / Crit</text>
+  </g>
+</svg>

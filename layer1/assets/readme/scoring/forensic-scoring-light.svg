@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-labelledby="l1s-t l1s-d">
+  <title id="l1s-t">Layer 1 Forensic Scoring &amp; Verdict Thresholds</title>
+  <desc id="l1s-d">Verified weights and verdict/risk thresholds from layer1/app.py.</desc>
+  <defs><style>
+    .st { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; }
+    .sh { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; }
+  </style></defs>
+  <rect width="1200" height="220" rx="10" fill="#FFFFFF" />
+  <rect x="0.5" y="0.5" width="1199" height="219" rx="9.5" fill="none" stroke="#CBD5E1" />
+  <text x="28" y="34" class="st" fill="#475569">VERDICT &amp; RISK THRESHOLDS (get_verdict / get_risk_level)</text>
+  <rect x="28" y="54" width="450" height="36" rx="4" fill="#DC2626" fill-opacity="0.85" />
+  <text x="253" y="77" text-anchor="middle" class="sh" fill="#FFFFFF">0–39: REJECTED (Critical)</text>
+  <rect x="482" y="54" width="225" height="36" rx="4" fill="#D97706" fill-opacity="0.9" />
+  <text x="594" y="77" text-anchor="middle" class="sh" fill="#FFFFFF">40–59: High</text>
+  <rect x="711" y="54" width="225" height="36" rx="4" fill="#0284C7" />
+  <text x="823" y="77" text-anchor="middle" class="sh" fill="#FFFFFF">60–79: Medium</text>
+  <rect x="940" y="54" width="232" height="36" rx="4" fill="#059669" />
+  <text x="1056" y="77" text-anchor="middle" class="sh" fill="#FFFFFF">80–100: Low</text>
+  <text x="28" y="132" class="st" fill="#475569">WEIGHTS: AI Gen (25%) · Manipulation (20%) · Metadata (15%) · Texture (15%) · Compression (10%) · OCR (10%) · Edge (5%)</text>
+  <text x="28" y="164" class="st" fill="#0284C7">BOOST: min(100, weighted_score × 1.15) when is_indian_document == True</text>
+</svg>

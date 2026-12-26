@@ -1,47 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="sg-t sg-d">
-  <title id="sg-t">SynthGuard — Cyber Intelligence &amp; AI Security</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="sg-t sg-d">
+  <title id="sg-t">SynthGuard — Cyber Intelligence Command Center</title>
   <desc id="sg-d">Multi-layer AI-powered synthetic identity fraud detection and threat orchestration system.</desc>
   <defs>
     <style>
-      .sg-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
-      .sg-h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 46px; font-weight: 800; letter-spacing: -0.8px; }
-      .sg-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 17px; font-weight: 500; }
-      .sg-p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+      .sg-tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; letter-spacing: 2px; }
+      .sg-h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 48px; font-weight: 800; letter-spacing: -0.8px; }
+      .sg-sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 600; }
+      .sg-p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; }
       .pulse { animation: sgPulse 3.6s ease-in-out infinite; }
       @keyframes sgPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
       @media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0.85; } }
     </style>
   </defs>
-  <rect width="1200" height="280" rx="12" fill="#FFFFFF" />
-  <rect x="0.5" y="0.5" width="1199" height="279" rx="11.5" fill="none" stroke="rgba(15,23,42,0.14)" />
-  <rect x="0" y="28" width="4" height="224" rx="2" fill="#0284C7" />
+  <rect width="1200" height="320" rx="12" fill="#FFFFFF" />
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="11.5" fill="none" stroke="rgba(15,23,42,0.14)" />
+  <rect x="0" y="28" width="5" height="264" rx="2.5" fill="#0284C7" />
 
   <g transform="translate(56, 0)">
-    <text x="0" y="58" class="sg-tag" fill="#0284C7">CYBER INTELLIGENCE · SYNTHETIC IDENTITY DEFENSE</text>
-    <text x="0" y="114" class="sg-h1" fill="#0F172A">SynthGuard</text>
-    <text x="0" y="150" class="sg-sub" fill="#059669">AI can fake identities. SynthGuard proves real human history.</text>
-    <text x="0" y="186" class="sg-p" fill="#475569">5-layer parallel verification: Document Forensics · OSINT · Graph Depth · Behavioral Biometrics · Consortium Ledger</text>
-    <text x="0" y="232" class="sg-tag" fill="#475569">ORCHESTRATED MULTI-LAYER RISK ENGINE</text>
+    <text x="0" y="64" class="sg-tag" fill="#0284C7">CYBER INTELLIGENCE COMMAND CENTER</text>
+    <text x="0" y="124" class="sg-h1" fill="#0F172A">SynthGuard</text>
+    <text x="0" y="164" class="sg-sub" fill="#059669">Multi-Layer Synthetic Identity Fraud Detection &amp; Orchestration</text>
+    <text x="0" y="204" class="sg-p" fill="#475569">Document Forensics · OSINT &amp; Neo4j Graph Depth · Behavioral Biometrics · Consortium Ledger</text>
+    <text x="0" y="264" class="sg-tag" fill="#475569">FASTAPI ORCHESTRATOR · FLASK · REACT · SOLIDITY</text>
   </g>
 
-  <!-- Identity Signal Verification Motif -->
-  <g transform="translate(920, 44)" fill="none">
-    <rect width="236" height="192" rx="10" fill="#F8FAFC" stroke="rgba(15,23,42,0.14)" />
-    <text x="20" y="28" class="sg-tag" fill="#0284C7">SIGNAL LAYERS</text>
-    <line x1="20" y1="54" x2="216" y2="54" stroke="#0284C7" stroke-opacity="0.4" stroke-width="2" />
-    <circle cx="44" cy="54" r="5" fill="#0284C7" class="pulse" />
-    <text x="60" y="58" class="sg-p" fill="#0F172A">L1 Forensics (0.25)</text>
-
-    <line x1="20" y1="88" x2="216" y2="88" stroke="#059669" stroke-opacity="0.4" stroke-width="2" />
-    <circle cx="44" cy="88" r="5" fill="#059669" class="pulse" />
-    <text x="60" y="92" class="sg-p" fill="#0F172A">L2/3 OSINT+Graph (0.50)</text>
-
-    <line x1="20" y1="122" x2="216" y2="122" stroke="#D97706" stroke-opacity="0.4" stroke-width="2" />
-    <circle cx="44" cy="122" r="5" fill="#D97706" class="pulse" />
-    <text x="60" y="126" class="sg-p" fill="#0F172A">L4 Behavioral (0.15)</text>
-
-    <line x1="20" y1="156" x2="216" y2="156" stroke="#0284C7" stroke-opacity="0.4" stroke-width="2" />
-    <circle cx="44" cy="156" r="5" fill="#0284C7" class="pulse" />
-    <text x="60" y="160" class="sg-p" fill="#0F172A">L5 Consortium (0.10)</text>
+  <g transform="translate(880, 44)" fill="none">
+    <rect width="276" height="232" rx="10" fill="#F8FAFC" stroke="rgba(15,23,42,0.14)" />
+    <text x="22" y="34" class="sg-tag" fill="#0284C7">VERIFICATION LAYERS</text>
+    <circle cx="36" cy="70" r="6" fill="#0284C7" class="pulse" />
+    <text x="54" y="75" class="sg-p" fill="#0F172A">L1 Document Forensics (0.25)</text>
+    <circle cx="36" cy="112" r="6" fill="#059669" class="pulse" />
+    <text x="54" y="117" class="sg-p" fill="#0F172A">L2/3 OSINT &amp; Graph (0.50)</text>
+    <circle cx="36" cy="154" r="6" fill="#D97706" class="pulse" />
+    <text x="54" y="159" class="sg-p" fill="#0F172A">L4 Behavioral (0.15)</text>
+    <circle cx="36" cy="196" r="6" fill="#0284C7" class="pulse" />
+    <text x="54" y="201" class="sg-p" fill="#0F172A">L5 Consortium (0.10)</text>
   </g>
 </svg>

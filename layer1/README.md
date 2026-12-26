@@ -1,343 +1,124 @@
-# SynthGuard - Layer 1: Document Forensics
-
-AI-Powered Indian Document Authenticity Detection System
-
-## Features
-
-### 🎯 Smart Indian Document Detection
-- **Only accepts Indian documents**: Aadhaar Card, PAN Card
-- **Rejects random images**: Trees, selfies, etc. get 0% score
-- **OCR-based validation**: Extracts and validates document numbers
-
-### 🔍 7-Layer Forensic Analysis
-
-1. **Metadata Analysis**
-   - EXIF data inspection
-   - Software detection (Photoshop, GIMP, AI tools)
-   - Creation timestamp validation
-
-2. **AI Generation Detection**
-   - Detects Midjourney, DALL-E, Stable Diffusion outputs
-   - Analyzes smoothness and DCT coefficients
-   - Edge pattern analysis
-
-3. **Manipulation Detection**
-   - Error Level Analysis (ELA)
-   - Copy-paste detection
-   - Clone detection using ORB features
-
-4. **Texture Analysis**
-   - Gabor filter analysis
-   - Over-smoothing detection
-   - Artificial sharpness detection
-
-5. **Compression Analysis**
-   - JPEG artifact analysis
-   - Block variance checking
-   - Noise level validation
-
-6. **OCR Validation**
-   - Aadhaar number format validation (12 digits)
-   - PAN format validation (ABCDE1234F)
-   - Verhoeff checksum algorithm for Aadhaar
-   - Mandatory fields verification
-
-7. **Edge Analysis**
-   - Canny edge detection
-   - Edge density analysis
-   - Artificial line detection
-
-### 📊 Visual Analytics
-- **Interactive Charts**: Bar charts and radar charts
-- **JSON API**: Easy integration with other systems
-- **Color-coded Risk Levels**: Low, Medium, High, Critical
-- **Detailed Breakdown**: Per-layer analysis with scores
-
-## Installation
-
-### Prerequisites
-- Python 3.8+
-- Tesseract OCR
-
-### Step 1: Install Tesseract OCR
-
-**Ubuntu/Debian:**
-```bash
-sudo apt update
-sudo apt install tesseract-ocr
-```
-
-**macOS:**
-```bash
-brew install tesseract
-```
-
-**Windows:**
-- Download from: https://github.com/UB-Mannheim/tesseract/wiki
-- Add to PATH
-
-### Step 2: Install Python Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 3: Create Project Structure
-
-```
-synthguard-layer1/
-├── app.py
-├── requirements.txt
-├── templates/
-│   └── index.html
-└── README.md
-```
-
-### Step 4: Run the Application
-
-```bash
-python app.py
-```
-
-Open browser: `http://localhost:5000`
-
-## API Documentation
-
-### POST /api/analyze
-
-Upload document for analysis
-
-**Request:**
-- Method: `POST`
-- Content-Type: `multipart/form-data`
-- Body: `document` (file)
-
-**Response (JSON):**
-```json
-{
-  "is_indian_document": true,
-  "document_type": "Aadhaar Card",
-  "document_confidence": 85,
-  "overall_score": 76.5,
-  "verdict": "SUSPICIOUS - Manual review recommended",
-  "risk_level": "Medium",
-  "metadata_analysis": {
-    "score": 80,
-    "suspicious_indicators": ["Edited with: photoshop"],
-    "software_used": "Adobe Photoshop CS6"
-  },
-  "ai_generation_detection": {
-    "score": 70,
-    "ai_indicators": ["Unnaturally smooth - possible AI generation"]
-  },
-  "manipulation_detection": {
-    "score": 85,
-    "manipulation_indicators": []
-  },
-  "texture_analysis": {
-    "score": 75,
-    "texture_indicators": ["Over-smoothed texture"]
-  },
-  "compression_analysis": {
-    "score": 65,
-    "compression_indicators": ["Uniform compression"]
-  },
-  "ocr_validation": {
-    "score": 90,
-    "format_indicators": []
-  },
-  "edge_analysis": {
-    "score": 80,
-    "edge_indicators": []
-  },
-  "timestamp": "2025-01-15T10:30:00"
-}
-```
-
-**For Non-Indian Documents:**
-```json
-{
-  "is_indian_document": false,
-  "document_type": "Not an Indian Document",
-  "overall_score": 0,
-  "verdict": "REJECTED - Not an Indian identity document",
-  "message": "This appears to be a random image, not an Indian identity document."
-}
-```
-
-## Scoring System
-
-### Overall Score Calculation (Weighted)
-- Metadata Analysis: 20%
-- AI Generation Detection: 25%
-- Manipulation Detection: 20%
-- Texture Analysis: 15%
-- Compression Analysis: 10%
-- OCR Validation: 5%
-- Edge Analysis: 5%
-
-### Verdict Thresholds
-- **90-100**: AUTHENTIC - Document appears genuine
-- **60-89**: SUSPICIOUS - Manual review recommended
-- **40-59**: HIGHLY SUSPICIOUS - Likely manipulated
-- **0-39**: REJECTED - Likely AI-generated or fake
-
-### Risk Levels
-- **Low**: Score ≥ 80
-- **Medium**: Score 60-79
-- **High**: Score 40-59
-- **Critical**: Score < 40
-
-## Key Features Explained
-
-### 1. Indian Document Detection
-The system first verifies if the uploaded image is an Indian document by:
-- OCR text extraction
-- Keyword matching (government of india, aadhaar, pan, etc.)
-- Number pattern detection (12-digit Aadhaar, 10-char PAN)
-- Color scheme validation
-- Confidence scoring
-
-**If not an Indian document → Score = 0 (Rejected)**
-
-### 2. Aadhaar Validation
-- Format: 1234 5678 9012 (12 digits with spaces)
-- Verhoeff checksum algorithm validation
-- Mandatory fields: Name, DOB, Gender, Father's name
-
-### 3. PAN Validation
-- Format: ABCDE1234F (5 letters + 4 digits + 1 letter)
-- 4th character validation (entity type code)
-- Mandatory fields: Name, Father's name, DOB
-
-### 4. AI Detection
-Detects documents created by:
-- Midjourney
-- DALL-E
-- Stable Diffusion
-- ChatGPT + image generation
-- Canva AI tools
-
-Detection methods:
-- Missing EXIF metadata
-- Unnatural smoothness
-- Perfect edges
-- Compression artifacts
-- DCT coefficient analysis
-
-## Testing
-
-### Test Cases
-
-**1. Authentic Aadhaar Card**
-- Should score 80-95
-- Verdict: AUTHENTIC
-- Risk: Low
-
-**2. Photoshopped Document**
-- Should score 50-70
-- Verdict: SUSPICIOUS/HIGHLY SUSPICIOUS
-- Detects: Software used, suspicious regions
-
-**3. AI-Generated Document**
-- Should score 0-40
-- Verdict: REJECTED
-- Detects: No metadata, over-smoothing, artificial patterns
-
-**4. Random Image (Tree/Selfie)**
-- Should score 0
-- Verdict: REJECTED - Not an Indian Document
-- Message: Not an Indian identity document
-
-## Integration Example
-
-### Python Integration
-```python
-import requests
-
-url = "http://localhost:5000/api/analyze"
-files = {"document": open("aadhaar.jpg", "rb")}
-response = requests.post(url, files=files)
-result = response.json()
-
-print(f"Score: {result['overall_score']}")
-print(f"Verdict: {result['verdict']}")
-print(f"Risk: {result['risk_level']}")
-```
-
-### JavaScript Integration
-```javascript
-const formData = new FormData();
-formData.append('document', fileInput.files[0]);
-
-fetch('http://localhost:5000/api/analyze', {
-  method: 'POST',
-  body: formData
-})
-.then(response => response.json())
-.then(data => {
-  console.log('Score:', data.overall_score);
-  console.log('Verdict:', data.verdict);
-});
-```
-
-## Troubleshooting
-
-### Tesseract Not Found
-```bash
-# Linux
-export TESSDATA_PREFIX=/usr/share/tesseract-ocr/4.00/
-
-# Windows
-set TESSDATA_PREFIX=C:\Program Files\Tesseract-OCR\tessdata
-```
-
-### OpenCV Issues
-```bash
-pip install opencv-python-headless
-```
-
-### Low Accuracy
-- Ensure good image quality (min 800x600)
-- Check Tesseract installation
-- Verify document is clear and unblurred
-
-## Performance
-
-- **Analysis Time**: 2-5 seconds per document
-- **Accuracy**: 
-  - Indian document detection: 95%+
-  - AI-generated detection: 90%+
-  - Manipulation detection: 85%+
-
-## Future Enhancements
-
-- [ ] Deep learning model for better AI detection
-- [ ] Blockchain verification (Layer 5)
-- [ ] Real-time video analysis
-- [ ] Multi-language support
-- [ ] Batch processing
-- [ ] PDF support enhancement
-
-## Security Notes
-
-⚠️ **Important:**
-- Always validate on server-side
-- Never trust client-side validation alone
-- Store analysis logs for audit trails
-- Implement rate limiting
-- Use HTTPS in production
-
-## License
-
-MIT License - Feel free to use for PEC Hacks 3.0 and beyond!
-
-## Support
-
-For issues or questions:
-- Email: support@synthguard.ai
-- GitHub Issues: (your-repo-url)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/banners/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/banners/hero-light.svg" />
+    <img alt="SynthGuard Layer 1 — Document Forensics Engine" src="./assets/readme/banners/hero-light.svg" width="100%" />
+  </picture>
+</p>
+
+[← Back to SynthGuard Root](../README.md)
 
 ---
 
-Built with ❤️ for PEC Hacks 3.0 - FinTech Track
+## 01 — Overview
+
+**Layer 1 — Document Forensics** is a Flask-based microservice (`port 5000`) within **SynthGuard** that evaluates uploaded identity document images for heuristic tampering indicators, synthetic generation patterns, and Indian document format consistency (Aadhaar / PAN).
+
+- **Scope & Limitations:** Heuristic image-forensic signals indicate *possible* manipulation or synthetic generation; they do **not** constitute definitive proof of fraud, model attribution (e.g., specific generative models), or government-backed KYC verification.
+
+---
+
+## 02 — System Architecture
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/architecture/layer1-architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/architecture/layer1-architecture-light.svg" />
+    <img alt="Layer 1 Sequential Flask Architecture" src="./assets/readme/architecture/layer1-architecture-light.svg" width="100%" />
+  </picture>
+</p>
+
+All 7 forensic modules execute **sequentially** inside `IndianDocumentForensics.analyze_document(image_bytes)` in [`app.py`](app.py).
+
+---
+
+## 03 — Document Processing Workflow
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/workflows/document-workflow-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/workflows/document-workflow-light.svg" />
+    <img alt="Layer 1 Document Processing Workflow" src="./assets/readme/workflows/document-workflow-light.svg" width="100%" />
+  </picture>
+</p>
+
+---
+
+## 04 — Forensic Intelligence Engine (7 Internal Modules)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/forensics/seven-modules-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/forensics/seven-modules-light.svg" />
+    <img alt="Seven Forensic Analysis Modules" src="./assets/readme/forensics/seven-modules-light.svg" width="100%" />
+  </picture>
+</p>
+
+1. **Metadata Analysis (`0.15`):** Inspects EXIF tags (`PIL.ExifTags`) for editing software signatures and timestamp anomalies.
+2. **AI Generation Detection (`0.25`):** Evaluates spatial smoothness, DCT coefficients, and edge patterns as heuristic indicators of synthetic generation.
+3. **Manipulation Detection (`0.20`):** Performs Error Level Analysis (ELA) and ORB keypoint matching to flag potential copy-move/cloning regions.
+4. **Texture Analysis (`0.15`):** Applies Gabor filter responses to detect over-smoothing or artificial sharpness.
+5. **Compression Analysis (`0.10`):** Evaluates JPEG block variance and noise-level consistency.
+6. **OCR Validation (`0.10`):** Extracts text via `pytesseract`, checks Aadhaar (`12` digits + Verhoeff checksum) and PAN (`ABCDE1234F`) format patterns.
+7. **Edge Analysis (`0.05`):** Computes Canny edge density (`< 0.02` penalized) and Hough straight-line counts (`> 50` penalized).
+
+---
+
+## 05 — Scoring, Verdicts & Risk Assessment
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/scoring/forensic-scoring-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/scoring/forensic-scoring-light.svg" />
+    <img alt="Layer 1 Forensic Scoring and Verdict Thresholds" src="./assets/readme/scoring/forensic-scoring-light.svg" width="100%" />
+  </picture>
+</p>
+
+```math
+S_{\text{L1}} = \min\!\left(100,\; 1.15 \times \frac{\sum_{i=1}^{7} w_i \, s_i}{\sum_{i=1}^{7} w_i}\right)
+```
+
+*(If `is_indian_document` is `False`, `calculate_overall_score` returns `0`.)*
+
+---
+
+## 06 — Technology Ecosystem
+
+Verified from [`requirements.txt`](requirements.txt) and [`app.py`](app.py):
+- **Backend:** Python, Flask `3.0.0`, Flask-CORS `4.0.0`
+- **Computer Vision & Image Processing:** OpenCV (`4.8.1.78`), Pillow (`10.1.0`), scikit-image (`0.22.0`), SciPy (`1.11.4`), NumPy (`1.24.3`)
+- **OCR:** `pytesseract` (`0.3.10`) + Tesseract OCR binary
+- **Frontend:** HTML/JS template in [`templates/index.html`](templates/index.html)
+
+---
+
+## 07 — Installation & Local Execution
+
+```powershell
+# Windows PowerShell
+cd layer1
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app.py
+```
+
+Open `http://localhost:5000` in your browser. *(Requires Tesseract OCR installed; `app.py` currently sets `pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"` on Windows.)*
+
+---
+
+## 08 — API Reference
+
+| Method | Endpoint | Content-Type | Description |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/` | `text/html` | Renders the Layer 1 web UI (`templates/index.html`) |
+| `POST` | `/api/analyze` | `multipart/form-data` | Analyzes uploaded `document` file; returns `400` if missing/empty |
+| `GET` | `/api/health` | `application/json` | Service health status |
+| `GET` | `/health` | `application/json` | Orchestrator health check (`version: 1.0.0`) |
+
+---
+
+## 09 — Security, Privacy & Attribution
+
+- **Sensitive Data:** Uploaded document bytes are processed in memory without persistent disk storage in `app.py`; production deployments should add HTTPS, authentication, rate limiting, and OCR log redaction.
+- **Project Context:** Part of **SynthGuard** (PEC Hacks 3.0 FinTech Track).
