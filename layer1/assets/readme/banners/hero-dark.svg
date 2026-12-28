@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="l1-t l1-d">
+  <title id="l1-t">SynthGuard Layer 1 — Document Forensics Engine</title>
+  <desc id="l1-d">Heuristic digital document forensics, OCR validation, and tampering indicator analysis.</desc>
+  <defs>
+    <pattern id="l1-px-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#22D3EE" stroke-opacity="0.08" stroke-width="0.75" />
+    </pattern>
+    <linearGradient id="l1-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0" />
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0" />
+    </linearGradient>
+    <style>
+      .tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; }
+      .h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 44px; font-weight: 800; letter-spacing: -0.7px; }
+      .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 19px; font-weight: 500; }
+      .p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+      .hud { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+    </style>
+  </defs>
+  <rect width="1200" height="320" rx="12" fill="#080F19" />
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="11.5" fill="none" stroke="#24384A" />
+  <rect x="0" y="28" width="5" height="264" rx="2.5" fill="#22D3EE" />
+
+  <g transform="translate(56, 0)">
+    <text x="0" y="64" class="tag" fill="#22D3EE">SYNTHGUARD · LAYER 01</text>
+    <text x="0" y="122" class="h1" fill="#F1F5F9">Document Forensics Engine</text>
+    <text x="0" y="160" class="sub" fill="#38BDF8">7-Module Heuristic Image Forensics &amp; OCR Validation</text>
+    <text x="0" y="198" class="p" fill="#94A3B8">Metadata · AI Heuristics · ELA/ORB Manipulation · Gabor Texture · JPEG · OCR · Canny Edges</text>
+    <text x="0" y="260" class="tag" fill="#818CF8">FLASK API (PORT 5000) · OPENCV · TESSERACT OCR</text>
+  </g>
+
+  <!-- Document Forensics Scanning Interface -->
+  <g transform="translate(846, 30)">
+    <rect width="314" height="260" rx="10" fill="#101F2E" stroke="#24384A" />
+    <rect x="14" y="34" width="286" height="190" rx="6" fill="#102638" stroke="#24384A" />
+    <rect x="14" y="34" width="286" height="190" rx="6" fill="url(#l1-px-grid)" />
+
+    <text x="16" y="22" class="hud" fill="#22D3EE">FORENSIC SCANNER · 7-MODULE</text>
+    <circle cx="294" cy="18" r="3.5" fill="#34D399">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Fictional Document Layout + OCR Bounding Boxes -->
+    <rect x="28" y="52" width="64" height="78" rx="4" fill="#080F19" stroke="#22D3EE" stroke-opacity="0.65" stroke-dasharray="4 3" />
+    <circle cx="60" cy="80" r="12" fill="none" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.4" />
+    <path d="M 42 116 C 42 102 78 102 78 116" fill="none" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.4" />
+
+    <rect x="106" y="54" width="176" height="18" rx="2" fill="none" stroke="#34D399" stroke-opacity="0.75" stroke-width="1.2">
+      <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.2s" repeatCount="indefinite" />
+    </rect>
+    <rect x="112" y="59" width="120" height="8" rx="1.5" fill="#94A3B8" fill-opacity="0.35" />
+
+    <rect x="106" y="82" width="150" height="16" rx="2" fill="none" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.2" />
+    <rect x="112" y="86" width="96" height="8" rx="1.5" fill="#94A3B8" fill-opacity="0.3" />
+
+    <rect x="106" y="108" width="176" height="16" rx="2" fill="none" stroke="#818CF8" stroke-opacity="0.7" stroke-width="1.2" />
+    <rect x="112" y="112" width="136" height="8" rx="1.5" fill="#94A3B8" fill-opacity="0.3" />
+
+    <!-- ELA / Manipulation Reticle -->
+    <rect x="28" y="148" width="254" height="54" rx="4" fill="#080F19" fill-opacity="0.6" stroke="#24384A" />
+    <text x="38" y="168" class="hud" fill="#94A3B8">OCR · EXIF · ELA · GABOR · CANNY</text>
+    <line x1="38" y1="184" x2="270" y2="184" stroke="#22D3EE" stroke-opacity="0.3" stroke-width="1.5" />
+    <circle cx="80" cy="184" r="3" fill="#22D3EE">
+      <animate attributeName="cx" values="42;266;42" dur="4.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Animated Scanning Beam -->
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0,0; 0,162; 0,0" dur="4.2s" repeatCount="indefinite" />
+      <rect x="14" y="34" width="286" height="24" fill="url(#l1-beam)" />
+      <line x1="14" y1="46" x2="300" y2="46" stroke="#22D3EE" stroke-width="1.8" />
+    </g>
+
+    <text x="16" y="246" class="hud" fill="#94A3B8">SIGNAL: ACTIVE · STATIC FALLBACK READY</text>
+  </g>
+</svg>

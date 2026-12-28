@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="l23-t l23-d">
+  <title id="l23-t">SynthGuard Layer 2 &amp; 3 — Identity Intelligence &amp; Graph Forensics</title>
+  <desc id="l23-d">OSINT discovery, multi-source API enrichment, NetworkX identity graph mapping, and weighted scoring.</desc>
+  <defs><style>
+    .tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; }
+    .h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -0.6px; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 500; }
+    .p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+    .hud { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; }
+  </style></defs>
+  <rect width="1200" height="320" rx="12" fill="#080F19" />
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="11.5" fill="none" stroke="#24384A" />
+  <rect x="0" y="28" width="5" height="264" rx="2.5" fill="#22D3EE" />
+
+  <g transform="translate(56, 0)">
+    <text x="0" y="62" class="tag" fill="#22D3EE">SYNTHGUARD · LAYER 02 &amp; 03</text>
+    <text x="0" y="116" class="h1" fill="#F1F5F9">Identity Intelligence &amp; Graph Forensics</text>
+    <text x="0" y="154" class="sub" fill="#34D399">OSINT Discovery · API Enrichment · NetworkX Relationship Depth</text>
+    <text x="0" y="192" class="p" fill="#94A3B8">50+ Google Dork Patterns · 12 Weighted Signals · Red-Flag Rules · AI Verdict</text>
+    <text x="0" y="258" class="tag" fill="#A78BFA">FASTAPI (PORT 8000) · NETWORKX · REACT + VIS-NETWORK</text>
+  </g>
+
+  <!-- Identity Graph Motif -->
+  <g transform="translate(860, 32)">
+    <rect width="300" height="256" rx="10" fill="#101F2E" stroke="#24384A" />
+    <text x="16" y="24" class="hud" fill="#22D3EE">IDENTITY GRAPH TOPOLOGY</text>
+    <line x1="150" y1="132" x2="72" y2="76" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.6" />
+    <line x1="150" y1="132" x2="232" y2="76" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.6" />
+    <line x1="150" y1="132" x2="72" y2="196" stroke="#A78BFA" stroke-opacity="0.6" stroke-width="1.6" />
+    <line x1="150" y1="132" x2="232" y2="196" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1.6" />
+
+    <circle cx="72" cy="76" r="16" fill="#102638" stroke="#22D3EE" stroke-width="1.6" />
+    <text x="72" y="80" text-anchor="middle" class="hud" fill="#F1F5F9">EMAIL</text>
+    <circle cx="232" cy="76" r="16" fill="#102638" stroke="#34D399" stroke-width="1.6" />
+    <text x="232" y="80" text-anchor="middle" class="hud" fill="#F1F5F9">PHONE</text>
+    <circle cx="72" cy="196" r="16" fill="#102638" stroke="#A78BFA" stroke-width="1.6" />
+    <text x="72" y="200" text-anchor="middle" class="hud" fill="#F1F5F9">OSINT</text>
+    <circle cx="232" cy="196" r="16" fill="#102638" stroke="#F59E0B" stroke-width="1.6" />
+    <text x="232" y="200" text-anchor="middle" class="hud" fill="#F1F5F9">ID</text>
+
+    <circle cx="150" cy="132" r="24" fill="#102638" stroke="#34D399" stroke-width="2">
+      <animate attributeName="r" values="22;25;22" dur="3.2s" repeatCount="indefinite" />
+    </circle>
+    <text x="150" y="136" text-anchor="middle" class="hud" fill="#34D399">PERSON</text>
+  </g>
+</svg>

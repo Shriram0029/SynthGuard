@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="sa-t sa-d">
+  <title id="sa-t">SynthGuard System Architecture</title>
+  <desc id="sa-d">React Frontend, FastAPI Orchestrator (port 9000), 4 parallel verification service boundaries, and Weighted Fusion.</desc>
+  <defs><style>
+    .ar-t { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; }
+    .ar-h { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 700; }
+    .ar-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+  </style></defs>
+  <rect width="1200" height="520" rx="12" fill="#FFFFFF" />
+  <rect x="0.5" y="0.5" width="1199" height="519" rx="11.5" fill="none" stroke="rgba(15,23,42,0.14)" />
+
+  <rect x="60" y="28" width="380" height="110" rx="8" fill="#F8FAFC" stroke="rgba(15,23,42,0.14)" />
+  <text x="250" y="62" text-anchor="middle" class="ar-h" fill="#0F172A">React + Vite Frontend (5173)</text>
+  <text x="250" y="92" text-anchor="middle" class="ar-s" fill="#475569">IdentityForm · DocumentUpload · GraphVisualizer</text>
+
+  <line x1="440" y1="83" x2="500" y2="83" stroke="#0284C7" stroke-width="2.2" />
+
+  <rect x="500" y="24" width="640" height="126" rx="8" fill="#F1F5F9" stroke="#0284C7" stroke-opacity="0.75" />
+  <text x="820" y="56" text-anchor="middle" class="ar-t" fill="#0284C7">CENTRAL ORCHESTRATOR — orchestrator/app.py (PORT 9000)</text>
+  <text x="820" y="90" text-anchor="middle" class="ar-h" fill="#0F172A">OrchestratorClient · ScoringEngine</text>
+  <text x="820" y="120" text-anchor="middle" class="ar-s" fill="#475569">Async HTTP dispatch (30s timeout) &amp; weighted score aggregation</text>
+
+  <g transform="translate(24, 200)"><rect width="276" height="148" rx="8" fill="#F8FAFC" stroke="#0284C7" stroke-opacity="0.7" /><text x="16" y="30" class="ar-t" fill="#0284C7">L1 · FORENSICS</text><text x="16" y="60" class="ar-h" fill="#0F172A">layer1/app.py (5000)</text><text x="16" y="88" class="ar-s" fill="#475569">OpenCV · Tesseract · Exif</text><text x="16" y="124" class="ar-t" fill="#0284C7">WEIGHT: 0.25</text></g><line x1="600" y1="150" x2="162" y2="200" stroke="#0284C7" stroke-opacity="0.65" stroke-width="2" /><line x1="162" y1="348" x2="600" y2="396" stroke="#0284C7" stroke-opacity="0.65" stroke-width="2" />
+<g transform="translate(316, 200)"><rect width="276" height="148" rx="8" fill="#F8FAFC" stroke="#059669" stroke-opacity="0.7" /><text x="16" y="30" class="ar-t" fill="#059669">L2/3 · OSINT+GRAPH</text><text x="16" y="60" class="ar-h" fill="#0F172A">layer2and3/ (8000)</text><text x="16" y="88" class="ar-s" fill="#475569">Tavily · Neo4j · Groq/Claude</text><text x="16" y="124" class="ar-t" fill="#059669">WEIGHT: 0.50</text></g><line x1="600" y1="150" x2="454" y2="200" stroke="#059669" stroke-opacity="0.65" stroke-width="2" /><line x1="454" y1="348" x2="600" y2="396" stroke="#059669" stroke-opacity="0.65" stroke-width="2" />
+<g transform="translate(608, 200)"><rect width="276" height="148" rx="8" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.7" /><text x="16" y="30" class="ar-t" fill="#D97706">L4 · BEHAVIORAL</text><text x="16" y="60" class="ar-h" fill="#0F172A">layer4/ (6000)</text><text x="16" y="88" class="ar-s" fill="#475569">Scikit-learn · Anomaly</text><text x="16" y="124" class="ar-t" fill="#D97706">WEIGHT: 0.15</text></g><line x1="600" y1="150" x2="746" y2="200" stroke="#D97706" stroke-opacity="0.65" stroke-width="2" /><line x1="746" y1="348" x2="600" y2="396" stroke="#D97706" stroke-opacity="0.65" stroke-width="2" />
+<g transform="translate(900, 200)"><rect width="276" height="148" rx="8" fill="#F8FAFC" stroke="#0284C7" stroke-opacity="0.7" /><text x="16" y="30" class="ar-t" fill="#0284C7">L5 · CONSORTIUM</text><text x="16" y="60" class="ar-h" fill="#0F172A">layer5/ (Solidity)</text><text x="16" y="88" class="ar-s" fill="#475569">Hardhat · Web3.py</text><text x="16" y="124" class="ar-t" fill="#0284C7">WEIGHT: 0.10</text></g><line x1="600" y1="150" x2="1038" y2="200" stroke="#0284C7" stroke-opacity="0.65" stroke-width="2" /><line x1="1038" y1="348" x2="600" y2="396" stroke="#0284C7" stroke-opacity="0.65" stroke-width="2" />
+
+  <rect x="200" y="396" width="800" height="92" rx="8" fill="#F8FAFC" stroke="#059669" />
+  <text x="600" y="434" text-anchor="middle" class="ar-h" fill="#059669">Weighted Fusion &amp; Risk Verdict Engine</text>
+  <text x="600" y="466" text-anchor="middle" class="ar-s" fill="#0F172A">Verified (≥ 90)  ·  Suspicious / Manual Review (50–89)  ·  Reject (&lt; 50)</text>
+</svg>

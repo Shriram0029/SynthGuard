@@ -1,3 +1,33 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/banners/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/banners/hero-light.svg" />
+    <img alt="SynthGuard Layer 4 — Behavioral Intelligence and Continuous Authentication" src="./assets/readme/banners/hero-light.svg" width="100%" />
+  </picture>
+</p>
+
+[← Back to SynthGuard Root](../README.md) &nbsp;|&nbsp; [Smart Auth System](auth_system/README.md) &nbsp;|&nbsp; [Preservation Matrix](docs/PRESERVATION_MATRIX.md)
+
+---
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/features/feature-ecosystem-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/features/feature-ecosystem-light.svg" />
+    <img alt="80 Behavioral Features Across 5 Domains" src="./assets/readme/features/feature-ecosystem-light.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/architecture/dual-model-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/architecture/dual-model-light.svg" />
+    <img alt="Dual-Model Continuous Authentication and Fusion Weights" src="./assets/readme/architecture/dual-model-light.svg" width="100%" />
+  </picture>
+</p>
+
+> **Encryption Note:** `behavioral_data_collector.py` uses `cryptography.fernet.Fernet` (AES-128-CBC + HMAC-SHA256) for encrypted database fields.
+
 # Behavioral Authentication Data Collection System
 
 A sophisticated, privacy-first behavioral biometric data collection framework designed for continuous authentication research and ML model training. Collects 80 behavioral features across keystroke dynamics, mouse movements, session patterns, and system context.

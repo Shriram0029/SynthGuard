@@ -1,8 +1,131 @@
-# Sample Hardhat Project
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/hero-light.svg" />
+    <img alt="SynthGuard Layer 05 — Blockchain Consortium Intelligence" src="./assets/readme/hero-dark.svg" width="100%" />
+  </picture>
+</div>
 
-This project demonstrates a basic Hardhat use case. It comes with a sample contract, a test for that contract, and a Hardhat Ignition module that deploys that contract.
+# SynthGuard Layer 5 — Blockchain Consortium Intelligence
 
-Try running some of the following tasks:
+> **Key Innovation:** While AI can create convincing fake documents in minutes, it cannot fabricate years of real digital history anchored on an immutable consortium blockchain.
+
+Layer 5 is the **Blockchain Verification & Consortium Intelligence** component of the SynthGuard synthetic identity fraud detection system. It provides a decentralized, privacy-preserving ledger on **Polygon Amoy Testnet** (Chain ID `80002`) for cross-platform fraud prevention, trust-score persistence, and immutable auditability.
+
+---
+
+## 📊 System Architecture
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/consortium-architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/consortium-architecture-light.svg" />
+    <img alt="Layer 5 End-to-End Consortium Architecture" src="./assets/readme/consortium-architecture-dark.svg" width="100%" />
+  </picture>
+</div>
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│                    LAYER 5 ARCHITECTURE                      │
+├─────────────────────────────────────────────────────────────┤
+│  User Data (SSN, Name, DOB)                                  │
+│         │                                                    │
+│         ▼                                                    │
+│  backend/blockchain_service.py  ← Python Web3 Backend        │
+│    - hash_identity()            → SHA-256 (bytes32)          │
+│    - check_identity()           → Read-only (0 gas)          │
+│    - store_verified_identity()  → Gas-backed transaction     │
+│    - flag_fraudulent_identity() → Gas-backed fraud flag      │
+│         │                                                    │
+│         ▼                                                    │
+│  Web3 HTTPProvider (Alchemy RPC · Polygon Amoy · 80002)      │
+│         │                                                    │
+│         ▼                                                    │
+│  contracts/SynthGuardConsortium.sol (Solidity ^0.8.20)       │
+│    - identityHash (bytes32) | trustScore (uint8, 0-100)      │
+│    - isFlagged (bool)       | flagReason (string)            │
+│    - verificationCount      | timestamp (uint256)            │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Cryptographic Identity Fingerprinting
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/fingerprint-pipeline-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/fingerprint-pipeline-light.svg" />
+    <img alt="Cryptographic Identity Fingerprinting Pipeline" src="./assets/readme/fingerprint-pipeline-dark.svg" width="100%" />
+  </picture>
+</div>
+
+### Smart Contract State & Permissioned Governance
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/contract-governance-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/contract-governance-light.svg" />
+    <img alt="Smart Contract State and Governance" src="./assets/readme/contract-governance-dark.svg" width="100%" />
+  </picture>
+</div>
+
+### Transaction & Baseline Fallback Lifecycle
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/transaction-lifecycle-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/transaction-lifecycle-light.svg" />
+    <img alt="Transaction and Baseline Fallback Lifecycle" src="./assets/readme/transaction-lifecycle-dark.svg" width="100%" />
+  </picture>
+</div>
+
+---
+
+## 📁 File Structure & Explanations
+
+### Root Directory Files
+
+- **`hardhat.config.js`** — Hardhat configuration defining Solidity `0.8.20` (optimizer enabled, `runs: 200`), `polygon_amoy` network (`chainId: 80002`, `POLYGON_RPC_URL`, `PRIVATE_KEY`), and `POLYGONSCAN_API_KEY`.
+- **`package.json` & `package-lock.json`** — Node.js dependencies (`hardhat ^2.22.0`, `@nomicfoundation/hardhat-toolbox ^3.0.0`, `@openzeppelin/contracts ^5.4.0`, `dotenv ^16.4.5`).
+- **`.env`** *(gitignored)* — Stores `POLYGON_RPC_URL`, `PRIVATE_KEY`, and `POLYGONSCAN_API_KEY`. Never commit `.env` to version control.
+- **`.gitignore`** — Excludes `.env`, `node_modules/`, `cache/`, `artifacts/`, and Python `__pycache__/`.
+- **`deployment-info.json`** — Records the live Polygon Amoy deployment (`0xC8b2c748CdDF1980f2c75C39860d98a5691bdb81`, deployer `0x91F8c6a57e9363E125f3cbB947095a0F5602235C`, timestamp `2025-12-17T17:37:58.364Z`).
+
+### `contracts/` Directory
+
+- **`contracts/SynthGuardConsortium.sol`** — Solidity `^0.8.20` contract inheriting OpenZeppelin `Ownable`. Stores `IdentityRecord` structs mapped by `bytes32` identity hashes, enforces `onlyAuthorized` for writes (`storeIdentity`, `flagIdentity`), exposes `onlyOwner` verifier management (`authorizeVerifier`, `revokeVerifier`), and provides zero-gas `view` functions (`checkIdentity`, `getIdentityAge`).
+
+### `scripts/` Directory
+
+- **`scripts/deploy.js`** — Hardhat deployment script that deploys `SynthGuardConsortium`, logs the deployer balance, waits for confirmation, and writes `deployment-info.json`.
+- **`scripts/generate_layer5_assets.py`** — Deterministic Python SVG generator for the Layer 5 README visual system.
+
+### `backend/` Directory
+
+- **`backend/config.py`** — Loads `POLYGON_RPC_URL` and `PRIVATE_KEY` from `.env`, sets `CONTRACT_ADDRESS` and `WALLET_ADDRESS`, and embeds `CONTRACT_ABI`.
+- **`backend/blockchain_service.py`** — Python Web3 integration (`BlockchainService`) with `BASELINE_TRUST_SCORE = 76` for first-time users and RPC fallback:
+  - `hash_identity(ssn, name, dob)` → `0x` + 64-char SHA-256 hex digest.
+  - `check_identity(ssn, name, dob)` → Read-only `call()` (0 gas).
+  - `store_verified_identity(ssn, name, dob, trust_score)` → Signed transaction (`gas: 200000`).
+  - `flag_fraudulent_identity(ssn, name, dob, reason)` → Signed fraud-flag transaction.
+- **`backend/__init__.py`** — Marks `backend/` as a Python package.
+
+### `test/` & Build Directories
+
+- **`test_layer5_complete.py`** — Comprehensive 7-case Python end-to-end test suite against Polygon Amoy.
+- **`test/SynthGuard.test.js`** — Default Hardhat `Lock` sample test file.
+- **`artifacts/`, `cache/`, `node_modules/`** — Hardhat compilation outputs and Node.js packages.
+
+---
+
+## 🔄 Complete Workflow
+
+1. **Initial Setup:** `npm install` and `pip install web3 python-dotenv`
+2. **Configuration:** Create `.env` with `POLYGON_RPC_URL`, `PRIVATE_KEY`, and `POLYGONSCAN_API_KEY`.
+3. **Compile Contract:** `npx hardhat compile` (outputs to `artifacts/contracts/SynthGuardConsortium.sol/SynthGuardConsortium.json`).
+4. **Deploy Contract:** `npx hardhat run scripts/deploy.js --network polygon_amoy` (writes `deployment-info.json`).
+5. **Configure Backend:** Update `CONTRACT_ADDRESS` and `WALLET_ADDRESS` in `backend/config.py`.
+6. **Test:** `python test_layer5_complete.py` (7 test cases).
+7. **Hardhat CLI Tasks:**
 
 ```shell
 npx hardhat help
@@ -12,725 +135,36 @@ npx hardhat node
 npx hardhat ignition deploy ./ignition/modules/Lock.js
 ```
 
-# SynthGuard Layer 5 - Blockchain Verification System
-
-## 🎯 Overview
-
-Layer 5 is the **Blockchain Verification** component of the SynthGuard synthetic identity fraud detection system. It provides a decentralized, immutable consortium ledger for cross-platform fraud prevention.
-
-**Key Innovation:** While AI can create perfect fake documents in minutes, it cannot create years of real digital history stored on an immutable blockchain.
-
----
-
-## 📊 System Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    LAYER 5 ARCHITECTURE                      │
-├─────────────────────────────────────────────────────────────┤
-│                                                              │
-│  ┌──────────────┐                                           │
-│  │   User Data  │                                           │
-│  │  (SSN, Name, │                                           │
-│  │     DOB)     │                                           │
-│  └──────┬───────┘                                           │
-│         │                                                    │
-│         ▼                                                    │
-│  ┌─────────────────────┐                                    │
-│  │ blockchain_service  │  ← Python Backend                  │
-│  │       .py           │     - Hashes identity (SHA-256)    │
-│  │                     │     - Connects to blockchain       │
-│  │  - check_identity() │     - Manages transactions         │
-│  │  - store_identity() │                                    │
-│  │  - flag_identity()  │                                    │
-│  └─────────┬───────────┘                                    │
-│            │                                                 │
-│            ▼                                                 │
-│  ┌─────────────────────┐                                    │
-│  │   Web3 Provider     │  ← Alchemy RPC                     │
-│  │   (Polygon Amoy)    │                                    │
-│  └─────────┬───────────┘                                    │
-│            │                                                 │
-│            ▼                                                 │
-│  ┌─────────────────────────────────────────┐               │
-│  │     POLYGON BLOCKCHAIN (Testnet)        │               │
-│  │  ┌───────────────────────────────────┐  │               │
-│  │  │  SynthGuardConsortium.sol         │  │               │
-│  │  │  (Smart Contract)                 │  │               │
-│  │  │                                   │  │               │
-│  │  │  - identityHash → bytes32         │  │               │
-│  │  │  - trustScore → uint8 (0-100)     │  │               │
-│  │  │  - isFlagged → bool               │  │               │
-│  │  │  - flagReason → string            │  │               │
-│  │  │  - verificationCount → uint256    │  │               │
-│  │  │  - timestamp → uint256            │  │               │
-│  │  └───────────────────────────────────┘  │               │
-│  │                                          │               │
-│  │  Immutable Storage | Cross-Platform     │               │
-│  └─────────────────────────────────────────┘               │
-│                                                              │
-└─────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 📁 File Structure & Explanations
-
-### **Root Directory Files**
-
-#### **`hardhat.config.js`** ⚙️
-
-**Purpose:** Configuration file for Hardhat (Ethereum development framework)
-
-**What it does:**
-
-- Defines Solidity compiler version (0.8.20)
-- Configures network connections (Polygon Amoy testnet)
-- Sets up optimizer for gas efficiency
-- Specifies RPC endpoints and chain IDs
-
-**Key configurations:**
-
-```javascript
-solidity: "0.8.20"           // Smart contract language version
-networks: {
-  polygon_amoy: {
-    url: process.env.POLYGON_RPC_URL,    // Alchemy endpoint
-    chainId: 80002                        // Polygon Amoy testnet
-  }
-}
-```
-
-**When it's used:**
-
-- Compiling contracts: `npx hardhat compile`
-- Deploying contracts: `npx hardhat run scripts/deploy.js`
-
----
-
-#### **`package.json`** 📦
-
-**Purpose:** Node.js project configuration and dependency manifest
-
-**What it does:**
-
-- Lists all JavaScript/Node.js dependencies
-- Defines project metadata (name, version)
-- Specifies module type (ESM vs CommonJS)
-
-**Key dependencies:**
-
-```json
-{
-  "hardhat": "^3.1.0", // Blockchain dev framework
-  "@nomicfoundation/hardhat-toolbox": "^6.1.0", // Hardhat plugins
-  "@openzeppelin/contracts": "^5.2.0", // Secure contract templates
-  "dotenv": "^16.4.7" // Environment variables
-}
-```
-
-**When it's used:**
-
-- Installing dependencies: `npm install`
-- Auto-generated when running: `npm init`
-
----
-
-#### **`package-lock.json`** 🔒
-
-**Purpose:** Locks exact versions of all dependencies (including transitive dependencies)
-
-**What it does:**
-
-- Ensures reproducible builds
-- Locks down 300+ sub-dependencies
-- Speeds up `npm install`
-
-**Auto-generated:** Do not manually edit this file
-
----
-
-#### **`.env`** 🔐
-
-**Purpose:** Stores sensitive configuration and secrets
-
-**What it contains:**
-
-```bash
-POLYGON_RPC_URL=https://polygon-amoy.g.alchemy.com/v2/YOUR_API_KEY
-PRIVATE_KEY=0xYourMetaMaskPrivateKey
-```
-
-**Security:**
-
-- ⚠️ **NEVER commit to Git**
-- ⚠️ **Contains your wallet private key**
-- ✅ Listed in `.gitignore`
-
-**When it's used:** Loaded by both Hardhat and Python scripts to access blockchain
-
----
-
-#### **`.gitignore`** 🚫
-
-**Purpose:** Tells Git which files/folders to ignore
-
-**What it ignores:**
-
-```
-node_modules/        # 300MB+ of dependencies
-.env                 # Secrets
-cache/               # Temporary Hardhat files
-artifacts/           # Compiled contracts (can be regenerated)
-*.log                # Log files
-```
-
-**Why:** Keeps repository clean and prevents committing secrets
-
----
-
-#### **`deployment-info.json`** 📝
-
-**Purpose:** Stores deployment details after contract is deployed
-
-**What it contains:**
-
-```json
-{
-  "network": "Polygon Amoy Testnet",
-  "contractAddress": "0x742d35Cc6634C0532925a3b844Bc9e7595f5E4c",
-  "deployer": "0xYourWalletAddress",
-  "timestamp": "2024-12-17T10:30:00.000Z",
-  "blockExplorer": "https://amoy.polygonscan.com/address/0x742d..."
-}
-```
-
-**When it's created:** Auto-generated by `scripts/deploy.js` after successful deployment
-
-**Why it's important:** Contains the contract address needed for backend configuration
-
----
-
-### **`contracts/` Directory** 📜
-
-#### **`contracts/SynthGuardConsortium.sol`**
-
-**Purpose:** Smart contract - the "database" on the blockchain
-
-**What it does:**
-
-- Stores identity verification records permanently
-- Enforces business logic (who can write, what data is valid)
-- Emits events for transparency
-- Manages consortium membership
-
-**Key functions:**
-
-```solidity
-storeIdentity()      // Store verified identity (costs gas)
-flagIdentity()       // Flag as fraudulent (costs gas)
-checkIdentity()      // Read identity data (FREE)
-getStats()           // Get global statistics (FREE)
-```
-
-**Data structure:**
-
-```solidity
-struct IdentityRecord {
-    bytes32 identityHash;       // SHA-256 hash (privacy)
-    uint8 trustScore;           // 0-100 score
-    uint256 timestamp;          // When verified
-    address verifier;           // Who verified
-    bool isFlagged;             // Fraud flag
-    string flagReason;          // Why flagged
-    uint256 verificationCount;  // Times verified
-}
-```
-
-**Written in:** Solidity (Ethereum smart contract language)
-
-**Deployed to:** Polygon blockchain at address in `deployment-info.json`
-
----
-
-### **`scripts/` Directory** 🚀
-
-#### **`scripts/deploy.js`**
-
-**Purpose:** Deployment script that publishes the smart contract to blockchain
-
-**What it does:**
-
-1. Connects to Polygon Amoy testnet
-2. Compiles the smart contract
-3. Deploys it (sends transaction)
-4. Waits for confirmation (2-3 seconds)
-5. Saves contract address to `deployment-info.json`
-6. Outputs Polygonscan link for verification
-
-**How to run:**
-
-```bash
-npx hardhat run scripts/deploy.js --network polygon_amoy
-```
-
-**Output example:**
-
-```
-🚀 Deploying SynthGuard Consortium to Polygon Amoy...
-📝 Deploying with account: 0x742d...5E4c
-💰 Account balance: 0.5 MATIC
-⏳ Deploying contract...
-✅ SynthGuardConsortium deployed to: 0xABC123...
-🔍 View on Polygonscan: https://amoy.polygonscan.com/address/0xABC123...
-```
-
-**Cost:** ~0.01 MATIC (test MATIC, so free)
-
----
-
-### **`backend/` Directory** 🐍
-
-#### **`backend/config.py`**
-
-**Purpose:** Configuration file for Python backend
-
-**What it contains:**
-
-```python
-# Connection settings
-POLYGON_RPC_URL = os.getenv('POLYGON_RPC_URL')   # From .env
-CONTRACT_ADDRESS = '0xDeployedContractAddress'    # From deployment
-PRIVATE_KEY = os.getenv('PRIVATE_KEY')           # From .env
-WALLET_ADDRESS = '0xYourWalletAddress'           # Your MetaMask
-
-# Contract ABI (Application Binary Interface)
-CONTRACT_ABI = [...]  # 500+ lines - describes contract functions
-```
-
-**The ABI:**
-
-- Tells Python how to interact with smart contract
-- Describes function names, parameters, return types
-- Copied from `artifacts/contracts/.../SynthGuardConsortium.json`
-
-**Updates needed after deployment:**
-
-1. ✅ Paste contract address from `deployment-info.json`
-2. ✅ Paste wallet address from MetaMask
-3. ✅ Paste full ABI from compiled artifacts
-
----
-
-#### **`backend/blockchain_service.py`** 🔧
-
-**Purpose:** Main Python class for blockchain operations
-
-**What it does:**
-
-- Connects Python to blockchain via Web3
-- Provides high-level functions for identity operations
-- Handles transaction signing and submission
-- Manages errors and confirmations
-
-**Key classes/functions:**
-
-**`BlockchainService` class:**
-
-```python
-__init__()                    # Initialize Web3 connection
-hash_identity()               # Create SHA-256 hash of identity
-check_identity()              # Read from blockchain (FREE)
-store_verified_identity()     # Write verified user (costs gas)
-flag_fraudulent_identity()    # Flag fraud (costs gas)
-get_consortium_stats()        # Get global stats (FREE)
-```
-
-**How it works:**
-
-1. **Initialize connection:**
-
-```python
-bc = BlockchainService()
-# Output: ✅ Connected to Polygon - Block: 30724381
-```
-
-2. **Check identity (READ - no cost):**
-
-```python
-result = bc.check_identity('123-45-6789', 'John Doe', '1990-01-01')
-# Returns: {'exists': True, 'trust_score': 95, 'is_flagged': False, ...}
-```
-
-3. **Store identity (WRITE - costs gas):**
-
-```python
-tx = bc.store_verified_identity('123-45-6789', 'John Doe', '1990-01-01', 95)
-# Output: ✅ Identity stored! TX: 0xabc123...
-# Returns: {'success': True, 'tx_hash': '0xabc...', 'explorer_url': '...'}
-```
-
-4. **Flag fraud (WRITE - costs gas):**
-
-```python
-tx = bc.flag_fraudulent_identity('999-88-7777', 'Fake Person', '2024-01-01',
-                                  'Synthetic identity detected')
-# Output: 🚨 Identity flagged! TX: 0xdef456...
-```
-
-**Dependencies:**
-
-- `web3` - Connect to blockchain
-- `hashlib` - SHA-256 hashing
-- `re` - Regex for SSN normalization
-
-**Transaction flow:**
-
-```
-Python → Build transaction → Sign with private key →
-Send to blockchain → Wait for confirmation → Return receipt
-```
-
----
-
-#### **`backend/__init__.py`** 📦
-
-**Purpose:** Makes `backend` a proper Python package
-
-**What it contains:** Empty file (or import statements)
-
-**Why it exists:** Allows `from backend.blockchain_service import BlockchainService`
-
-**Without it:** Would get `ModuleNotFoundError: No module named 'backend'`
-
----
-
-### **`test/` Directory** 🧪
-
-#### **`test_layer5_complete.py`** (in root, should be here)
-
-**Purpose:** Comprehensive test suite for Layer 5
-
-**What it tests:**
-
-**Test Case 1: New Legitimate User**
-
-- Checks blockchain (should not exist)
-- Stores with high trust score (95/100)
-- Verifies storage successful
-- Confirms blockchain transaction
-
-**Test Case 2: Fraudulent User**
-
-- Stores with low score (20/100)
-- Flags as fraudulent
-- Verifies flagged status
-- Checks trust score drops to 0
-
-**Test Case 3: Cross-Platform Detection**
-
-- Simulates fraudster on "different platform"
-- Checks blockchain before verification
-- Confirms instant blocking
-
-**Test Case 4: Returning User**
-
-- Legitimate user returns
-- Blockchain recognizes them
-- Shows previous trust score
-- Skips expensive verification
-
-**Test Case 5: Multiple Verifications**
-
-- User verified on Platform A
-- User re-verified on Platform B
-- Verification count increments
-- Trust score updates
-
-**Test Case 6: Consortium Statistics**
-
-- Fetches global stats
-- Shows total verifications
-- Shows total flagged identities
-- Calculates fraud rate
-
-**Test Case 7: Hash Consistency**
-
-- Tests SSN format independence ('123-45-6789' vs '123456789')
-- Tests name case independence ('John Doe' vs 'JOHN DOE')
-- Verifies same person = same hash
-
-**How to run:**
-
-```bash
-python test_layer5_complete.py
-```
-
-**Expected runtime:** 3-5 minutes (blockchain confirmations take time)
-
-**Success criteria:** 7/7 tests passed
-
----
-
-### **`artifacts/` Directory** 📦
-
-**Purpose:** Auto-generated compiled contract files
-
-**Created by:** `npx hardhat compile`
-
-**Structure:**
-
-```
-artifacts/
-└── contracts/
-    └── SynthGuardConsortium.sol/
-        ├── SynthGuardConsortium.json     # Main artifact
-        └── SynthGuardConsortium.dbg.json # Debug info
-```
-
-**`SynthGuardConsortium.json` contains:**
-
-- **ABI:** Function signatures (needed by Python)
-- **Bytecode:** Compiled contract code (deployed to blockchain)
-- **Metadata:** Source code mappings
-
-**Can be deleted?** Yes - regenerate with `npx hardhat compile`
-
----
-
-### **`cache/` Directory** 💾
-
-**Purpose:** Hardhat compilation cache for faster rebuilds
-
-**Contains:** `solidity-files-cache.json`
-
-**What it does:** Tracks which files changed to avoid recompiling everything
-
-**Can be deleted?** Yes - auto-regenerates
-
----
-
-### **`node_modules/` Directory** 📚
-
-**Purpose:** All JavaScript/Node.js dependencies
-
-**Size:** 300+ MB, 15,000+ files
-
-**Contains:**
-
-- Hardhat framework
-- OpenZeppelin contracts
-- Ethers.js (Ethereum library)
-- Web3 utilities
-- 300+ sub-dependencies
-
-**Can be deleted?** Yes - reinstall with `npm install`
-
----
-
-## 🔄 Complete Workflow
-
-### **1. Initial Setup**
-
-```bash
-npm install                    # Install Node.js dependencies
-pip install web3 python-dotenv # Install Python dependencies
-```
-
-### **2. Configuration**
-
-```bash
-# Edit .env file
-POLYGON_RPC_URL=https://polygon-amoy.g.alchemy.com/v2/YOUR_KEY
-PRIVATE_KEY=0xYourPrivateKey
-```
-
-### **3. Compile Contract**
-
-```bash
-npx hardhat compile
-# Creates: artifacts/contracts/SynthGuardConsortium.sol/SynthGuardConsortium.json
-```
-
-### **4. Deploy Contract**
-
-```bash
-npx hardhat run scripts/deploy.js --network polygon_amoy
-# Creates: deployment-info.json
-# Output: Contract address
-```
-
-### **5. Configure Backend**
-
-```python
-# Update backend/config.py
-CONTRACT_ADDRESS = '0xFromDeploymentInfo'
-WALLET_ADDRESS = '0xYourMetaMaskAddress'
-CONTRACT_ABI = [...]  # Copy from artifacts
-```
-
-### **6. Test**
-
-```bash
-python test_layer5_complete.py
-# Runs 7 test cases
-# Expected: 7/7 passed
-```
-
-### **7. Use in Application**
-
-```python
-from backend.blockchain_service import BlockchainService
-
-bc = BlockchainService()
-result = bc.check_identity('123-45-6789', 'John Doe', '1990-01-01')
-```
-
 ---
 
 ## 🔐 Security Notes
 
-### **Private Key Security**
+- **Private Key Security:** Never commit `.env` or hardcode `PRIVATE_KEY`. Use a dedicated testnet wallet for Amoy.
+- **Data Privacy:** Raw PII (SSN/Aadhaar, name, DOB) is normalized and hashed off-chain via SHA-256 (`bytes32`). Only the irreversible hash is written on-chain.
+- **Access Control:** State-mutating functions (`storeIdentity`, `flagIdentity`) are restricted via `onlyAuthorized`; verifier onboarding/revocation is restricted via OpenZeppelin `onlyOwner`.
 
-- ⚠️ **NEVER share your private key**
-- ⚠️ **NEVER commit .env to Git**
-- ✅ `.env` is in `.gitignore`
-- ✅ Use separate wallet for testnet vs mainnet
+## 📊 Gas Costs & 🌐 Network Information
 
-### **Data Privacy**
-
-- ✅ Only hashed identities stored on blockchain
-- ✅ SHA-256 is one-way (cannot reverse)
-- ✅ Raw PII never touches blockchain
-- ✅ GDPR compliant approach
-
-### **Access Control**
-
-- ✅ Only authorized verifiers can write to blockchain
-- ✅ Anyone can read (transparency)
-- ✅ Owner can authorize/revoke verifiers
-
----
-
-## 📊 Gas Costs
-
-| Operation           | Gas Used   | Cost (MATIC) | Cost (USD) |
-| ------------------- | ---------- | ------------ | ---------- |
-| **Deploy Contract** | ~2,000,000 | 0.01         | ~$0.01     |
-| **Store Identity**  | ~150,000   | 0.0007       | ~$0.0007   |
-| **Flag Identity**   | ~120,000   | 0.0006       | ~$0.0006   |
-| **Check Identity**  | 0          | FREE         | FREE       |
-| **Get Stats**       | 0          | FREE         | FREE       |
-
-**Note:** Testnet uses free test MATIC. Mainnet uses real MATIC (~$1/MATIC).
-
----
-
-## 🌐 Network Information
-
-### **Polygon Amoy Testnet** (Current)
-
-- **Chain ID:** 80002
-- **RPC:** https://rpc-amoy.polygon.technology/
-- **Explorer:** https://amoy.polygonscan.com/
-- **Faucet:** https://faucet.polygon.technology/
-- **Currency:** Test MATIC (free)
-
-### **Polygon Mainnet** (Production)
-
-- **Chain ID:** 137
-- **RPC:** https://polygon-mainnet.g.alchemy.com/v2/...
-- **Explorer:** https://polygonscan.com/
-- **Currency:** Real MATIC (~$1 each)
-
-**To switch:** Change 3 lines in `hardhat.config.js` and redeploy
-
----
+- **Read Operations (`checkIdentity`, `getIdentityAge`):** Free (0 gas).
+- **Write Operations (`storeIdentity`, `flagIdentity`):** ~50,000–150,000 gas (configured `gas: 200000` in `blockchain_service.py`).
+- **Polygon Amoy Testnet (Current):** Chain ID `80002`, Contract `0xC8b2c748CdDF1980f2c75C39860d98a5691bdb81`, Explorer: [amoy.polygonscan.com](https://amoy.polygonscan.com/address/0xC8b2c748CdDF1980f2c75C39860d98a5691bdb81).
+- **Polygon Mainnet (Production):** Chain ID `137`, requires POL/MATIC for gas.
 
 ## 🐛 Troubleshooting
 
-### **"Failed to connect to Polygon"**
+- **"Failed to connect to Polygon":** Verify `POLYGON_RPC_URL` in `.env` and network connectivity.
+- **"Insufficient funds":** Fund the deployer/verifier wallet with Amoy test MATIC/POL.
+- **"Contract address not found":** Ensure `CONTRACT_ADDRESS` in `backend/config.py` matches `deployment-info.json`.
+- **"Module not found":** Run `python -m test_layer5_complete` or ensure `backend/__init__.py` exists.
+- **"rawTransaction attribute error":** Use `signed_tx.raw_transaction` (Web3.py v6+ convention, already implemented in `blockchain_service.py`).
 
-- ✅ Check `POLYGON_RPC_URL` in `.env`
-- ✅ Verify Alchemy API key is valid
-- ✅ Check internet connection
+## 📈 Performance & 🎯 Production Deployment
 
-### **"Insufficient funds"**
+- **Read latency:** ~200–500 ms via Alchemy HTTP RPC.
+- **Write confirmation:** ~2–5 seconds on Polygon Amoy.
+- **Mainnet Checklist:** Audit `SynthGuardConsortium.sol`, rotate to hardware/KMS-backed keys, fund mainnet wallet, update `hardhat.config.js` & `backend/config.py`, and verify on Polygonscan.
 
-- ✅ Get test MATIC from faucet
-- ✅ Check wallet has 0.5+ MATIC
+## 📚 Additional Resources & 📜 License
 
-### **"Contract address not found"**
-
-- ✅ Update `CONTRACT_ADDRESS` in `config.py`
-- ✅ Use address from `deployment-info.json`
-
-### **"Module not found"**
-
-- ✅ Run `npm install` for Node.js
-- ✅ Run `pip install web3 python-dotenv` for Python
-- ✅ Create `backend/__init__.py` (empty file)
-
-### **"rawTransaction attribute error"**
-
-- ✅ Use `raw_transaction` (underscore) not `rawTransaction`
-- ✅ Update to latest Web3.py: `pip install --upgrade web3`
-
----
-
-## 📈 Performance
-
-- **Blockchain reads:** Instant (< 100ms)
-- **Blockchain writes:** 2-5 seconds (wait for block confirmation)
-- **Contract deployment:** 10-15 seconds
-- **Test suite:** 3-5 minutes (due to multiple transactions)
-
----
-
-## 🎯 Production Deployment
-
-### **Checklist for Mainnet:**
-
-- [ ] Audit smart contract (use OpenZeppelin Defender)
-- [ ] Use separate wallet for production
-- [ ] Change `chainId: 137` in `hardhat.config.js`
-- [ ] Update RPC to mainnet endpoint
-- [ ] Get real MATIC for gas fees
-- [ ] Deploy with `--network polygon_mainnet`
-- [ ] Update `backend/config.py` with new contract address
-- [ ] Test thoroughly on mainnet before production use
-- [ ] Implement monitoring and alerts
-- [ ] Set up multi-sig wallet for contract ownership
-
----
-
-## 📚 Additional Resources
-
-- **Hardhat Documentation:** https://hardhat.org/docs
-- **OpenZeppelin Contracts:** https://docs.openzeppelin.com/contracts
-- **Web3.py Documentation:** https://web3py.readthedocs.io/
-- **Polygon Documentation:** https://docs.polygon.technology/
-- **Solidity Documentation:** https://docs.soliditylang.org/
-
----
-
-## 🤝 Support
-
-For issues or questions:
-
-1. Check this README
-2. Review error messages carefully
-3. Check blockchain explorer (Polygonscan)
-4. Verify configuration in `.env` and `config.py`
-
----
-
-## 📜 License
-
-This is a hackathon project for PEC Hacks 3.0 - FinTech Track.
-
----
-
-**Last Updated:** December 2024  
-**Version:** 1.0.0  
-**Network:** Polygon Amoy Testnet
+- [Polygon Amoy Faucet](https://faucet.polygon.technology/) · [Amoy Polygonscan](https://amoy.polygonscan.com/) · [Hardhat Docs](https://hardhat.org/docs) · [Web3.py Docs](https://web3py.readthedocs.io/)
+- **License:** MIT (aligned with SynthGuard repository).

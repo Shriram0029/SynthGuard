@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="l23a-t l23a-d">
+  <title id="l23a-t">Layer 2 &amp; 3 Unified Architecture</title>
+  <desc id="l23a-d">React + vis-network frontend communicating with FastAPI backend engines.</desc>
+  <defs><style>
+    .ah { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 16px; font-weight: 700; }
+    .at { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; }
+    .as { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; }
+  </style></defs>
+  <rect width="1200" height="360" rx="12" fill="#FFFFFF" />
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="11.5" fill="none" stroke="#CBD5E1" />
+
+  <rect x="28" y="28" width="1144" height="72" rx="8" fill="#F8FAFC" stroke="#CBD5E1" />
+  <text x="50" y="56" class="at" fill="#0284C7">FRONTEND (React 18 + vis-network 9.1.9 + axios)</text>
+  <text x="50" y="80" class="as" fill="#0F172A">IdentityForm.jsx  ·  ScoreDisplay.jsx  ·  GraphVisualizer.jsx  ·  RedFlagsPanel.jsx</text>
+
+  <line x1="600" y1="100" x2="600" y2="132" stroke="#0284C7" stroke-width="2" />
+
+  <rect x="28" y="132" width="1144" height="200" rx="8" fill="#F1F5F9" stroke="#0284C7" stroke-opacity="0.55" />
+  <text x="50" y="160" class="at" fill="#0284C7">FASTAPI BACKEND — layer2and3/backend/app.py (PORT 8000)</text>
+
+  <g transform="translate(48, 178)">
+    <rect width="210" height="130" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="14" y="28" class="ah" fill="#0F172A">osint_engine.py</text>
+    <text x="14" y="54" class="as" fill="#475569">GoogleDorkGenerator</text>
+    <text x="14" y="76" class="as" fill="#475569">OSINTResultAnalyzer</text>
+  </g>
+  <g transform="translate(274, 178)">
+    <rect width="210" height="130" rx="6" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="14" y="28" class="ah" fill="#0F172A">api_integrations.py</text>
+    <text x="14" y="54" class="as" fill="#475569">Tavily / SerpAPI</text>
+    <text x="14" y="76" class="as" fill="#475569">HIBP · Numverify · IndiaPost</text>
+  </g>
+  <g transform="translate(500, 178)">
+    <rect width="210" height="130" rx="6" fill="#F8FAFC" stroke="#059669" stroke-opacity="0.6" />
+    <text x="14" y="28" class="ah" fill="#059669">graph_engine.py</text>
+    <text x="14" y="54" class="as" fill="#475569">IdentityGraphBuilder</text>
+    <text x="14" y="76" class="as" fill="#475569">NetworkX Graph &amp; Age</text>
+  </g>
+  <g transform="translate(726, 178)">
+    <rect width="210" height="130" rx="6" fill="#F8FAFC" stroke="#D97706" stroke-opacity="0.6" />
+    <text x="14" y="28" class="ah" fill="#D97706">red_flags.py</text>
+    <text x="14" y="54" class="as" fill="#475569">Disposable Email Check</text>
+    <text x="14" y="76" class="as" fill="#475569">Severity Classification</text>
+  </g>
+  <g transform="translate(952, 178)">
+    <rect width="200" height="130" rx="6" fill="#F8FAFC" stroke="#7C3AED" stroke-opacity="0.6" />
+    <text x="14" y="28" class="ah" fill="#7C3AED">scoring_engine.py</text>
+    <text x="14" y="54" class="as" fill="#475569">12 Weighted Signals</text>
+    <text x="14" y="76" class="as" fill="#475569">+ claude_analyzer.py</text>
+  </g>
+</svg>

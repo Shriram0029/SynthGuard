@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-labelledby="wf-t wf-d">
+  <title id="wf-t">SynthGuard Verification Workflow</title>
+  <desc id="wf-d">End-to-end verification flow from submission to risk verdict.</desc>
+  <defs><style>
+    .wf-t { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+    .wf-h { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 700; }
+    .wf-s { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+  </style></defs>
+  <rect width="1200" height="220" rx="10" fill="#F8FAFC" stroke="rgba(15,23,42,0.14)" />
+  <g transform="translate(24, 34)">
+    <rect width="250" height="152" rx="8" fill="#FFFFFF" stroke="rgba(15,23,42,0.14)" />
+    <text x="18" y="36" class="wf-t" fill="#0284C7">1. SUBMISSION</text>
+    <text x="18" y="76" class="wf-h" fill="#0F172A">POST /verify</text>
+    <text x="18" y="108" class="wf-s" fill="#475569">ID image + profile + events</text>
+  </g>
+  <line x1="274" y1="110" x2="316" y2="110" stroke="#0284C7" stroke-width="2.2" />
+  <g transform="translate(316, 34)">
+    <rect width="260" height="152" rx="8" fill="#FFFFFF" stroke="rgba(15,23,42,0.14)" />
+    <text x="18" y="36" class="wf-t" fill="#059669">2. PARALLEL LAYERS</text>
+    <text x="18" y="76" class="wf-h" fill="#0F172A">L1 · L2/3 · L4 · L5</text>
+    <text x="18" y="108" class="wf-s" fill="#475569">Independent 0–100 scores</text>
+  </g>
+  <line x1="576" y1="110" x2="618" y2="110" stroke="#059669" stroke-width="2.2" />
+  <g transform="translate(618, 34)">
+    <rect width="260" height="152" rx="8" fill="#FFFFFF" stroke="rgba(15,23,42,0.14)" />
+    <text x="18" y="36" class="wf-t" fill="#D97706">3. WEIGHTED FUSION</text>
+    <text x="18" y="76" class="wf-h" fill="#0F172A">0.25+0.50+0.15+0.10</text>
+    <text x="18" y="108" class="wf-s" fill="#475569">Auto-reject &amp; red flags</text>
+  </g>
+  <line x1="878" y1="110" x2="920" y2="110" stroke="#D97706" stroke-width="2.2" />
+  <g transform="translate(920, 34)">
+    <rect width="256" height="152" rx="8" fill="#FFFFFF" stroke="#059669" />
+    <text x="18" y="36" class="wf-t" fill="#059669">4. RISK VERDICT</text>
+    <text x="18" y="76" class="wf-h" fill="#0F172A">Verified / Review / Reject</text>
+    <text x="18" y="108" class="wf-s" fill="#475569">90–100 | 50–89 | 0–49</text>
+  </g>
+</svg>
