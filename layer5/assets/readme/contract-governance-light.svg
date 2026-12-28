@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Smart Contract State and Governance">
+  <title>Smart Contract State and Governance</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.8"/>
+    </pattern>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="300" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect width="1200" height="300" rx="14" fill="url(#grid)" opacity="0.65"/>
+
+  <text x="40" y="42" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#7C3AED">03 // SMART CONTRACT STATE &amp; PERMISSIONED GOVERNANCE</text>
+  <text x="40" y="66" font-family="system-ui, sans-serif" font-size="14" fill="#475569">OpenZeppelin Ownable consortium governance with role-gated writes and public read-only verification.</text>
+
+  <!-- Owner -->
+  <rect x="40" y="96" width="330" height="164" rx="12" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.5"/>
+  <text x="60" y="126" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#7C3AED">CONSORTIUM OWNER (onlyOwner)</text>
+  <text x="60" y="154" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">• constructor() → authorizes msg.sender</text>
+  <text x="60" y="180" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">• authorizeVerifier(address)</text>
+  <text x="60" y="206" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">• revokeVerifier(address)</text>
+  <text x="60" y="236" font-family="ui-monospace, monospace" font-size="11" fill="#475569">Emits VerifierAuthorized / Revoked</text>
+
+  <!-- Authorized Verifier -->
+  <rect x="415" y="96" width="370" height="164" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
+  <text x="435" y="126" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0284C7">AUTHORIZED VERIFIER (onlyAuthorized)</text>
+  <text x="435" y="154" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">• storeIdentity(bytes32, uint8 score)</text>
+  <text x="435" y="176" font-family="ui-monospace, monospace" font-size="11.5" fill="#475569">  Requires score &lt;= 100; increments count</text>
+  <text x="435" y="204" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">• flagIdentity(bytes32, string reason)</text>
+  <text x="435" y="226" font-family="ui-monospace, monospace" font-size="11.5" fill="#E11D48">  Sets isFlagged = true, trustScore = 0</text>
+
+  <!-- Public View -->
+  <rect x="830" y="96" width="330" height="164" rx="12" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="850" y="126" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#059669">PUBLIC READ-ONLY (view · 0 GAS)</text>
+  <text x="850" y="154" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">• checkIdentity(bytes32)</text>
+  <text x="850" y="176" font-family="ui-monospace, monospace" font-size="11.5" fill="#475569">  Returns (score, flagged, reason, count, ts)</text>
+  <text x="850" y="204" font-family="ui-monospace, monospace" font-size="12.5" fill="#0F172A">• getIdentityAge(bytes32)</text>
+  <text x="850" y="226" font-family="ui-monospace, monospace" font-size="11.5" fill="#475569">  Returns block.timestamp - timestamp</text>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="SynthGuard Layer 05 — Blockchain Consortium Intelligence">
+  <title>SynthGuard Layer 05 — Blockchain Consortium Intelligence</title>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E2E8F0" stroke-width="0.8"/>
+    </pattern>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284C7"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="320" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect width="1200" height="320" rx="14" fill="url(#grid)" opacity="0.65"/>
+
+  <!-- Left Content -->
+  <rect x="44" y="42" width="230" height="28" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1"/>
+  <circle cx="62" cy="56" r="4.5" fill="#059669">
+    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+  <text x="76" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#0284C7">LAYER 05 · POLYGON AMOY</text>
+
+  <text x="44" y="114" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="800" fill="#0F172A">Blockchain Consortium</text>
+  <text x="44" y="158" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="38" font-weight="800" fill="url(#accentGrad)">Intelligence</text>
+
+  <text x="44" y="198" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" fill="#475569">Decentralized, privacy-preserving identity ledger for cross-platform</text>
+  <text x="44" y="220" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="15.5" fill="#475569">synthetic fraud prevention, trust scoring, and immutable auditability.</text>
+
+  <!-- Bottom Pills -->
+  <rect x="44" y="248" width="168" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="58" y="268" font-family="ui-monospace, monospace" font-size="12" fill="#0F172A">Solidity ^0.8.20</text>
+
+  <rect x="224" y="248" width="142" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="238" y="268" font-family="ui-monospace, monospace" font-size="12" fill="#0F172A">SHA-256 bytes32</text>
+
+  <rect x="378" y="248" width="146" height="32" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="392" y="268" font-family="ui-monospace, monospace" font-size="12" fill="#0F172A">Chain ID: 80002</text>
+
+  <!-- Right Consortium Mesh -->
+  <g transform="translate(720, 32)">
+    <rect x="0" y="0" width="436" height="256" rx="12" fill="#EFF6FF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <text x="20" y="28" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#475569">CONSORTIUM LEDGER TOPOLOGY</text>
+
+    <!-- Edges -->
+    <line x1="95" y1="95" x2="218" y2="132" stroke="#0284C7" stroke-width="1.8" opacity="0.6"/>
+    <line x1="340" y1="95" x2="218" y2="132" stroke="#7C3AED" stroke-width="1.8" opacity="0.6"/>
+    <line x1="95" y1="190" x2="218" y2="132" stroke="#059669" stroke-width="1.8" opacity="0.6"/>
+    <line x1="340" y1="190" x2="218" y2="132" stroke="#0284C7" stroke-width="1.8" opacity="0.6"/>
+    <line x1="95" y1="95" x2="340" y2="95" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="95" y1="190" x2="340" y2="190" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+    <!-- Animated Signal Packet -->
+    <circle r="4" fill="#0284C7">
+      <animateMotion dur="3.2s" repeatCount="indefinite" path="M 95 95 L 218 132 L 340 190"/>
+    </circle>
+    <circle r="4" fill="#7C3AED">
+      <animateMotion dur="3.6s" repeatCount="indefinite" path="M 340 95 L 218 132 L 95 190"/>
+    </circle>
+
+    <!-- Center Contract Node -->
+    <circle cx="218" cy="132" r="34" fill="#FFFFFF" stroke="#0284C7" stroke-width="2"/>
+    <text x="218" y="128" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F172A">Consortium</text>
+    <text x="218" y="144" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0284C7">Contract</text>
+
+    <!-- Verifier Nodes -->
+    <rect x="40" y="72" width="110" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="95" y="90" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F172A">Verifier A</text>
+    <text x="95" y="105" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#059669">Authorized</text>
+
+    <rect x="285" y="72" width="110" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="340" y="90" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F172A">Verifier B</text>
+    <text x="340" y="105" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#059669">Authorized</text>
+
+    <rect x="40" y="168" width="110" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="95" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F172A">Layers 1–4</text>
+    <text x="95" y="201" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#0284C7">Trust Score</text>
+
+    <rect x="285" y="168" width="110" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="340" y="186" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0F172A">Amoy RPC</text>
+    <text x="340" y="201" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#7C3AED">0xC8b2...db81</text>
+  </g>
+</svg>
