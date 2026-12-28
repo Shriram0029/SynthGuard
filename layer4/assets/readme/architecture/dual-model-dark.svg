@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-labelledby="l4m-t l4m-d">
+  <title id="l4m-t">Dual-Model Continuous Authentication &amp; Fusion Weights</title>
+  <desc id="l4m-d">Baseline (50%), Adaptive (25%), Statistical (15%), and Rule-Based (10%) fusion weights.</desc>
+  <defs><style>
+    .mt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; }
+    .mh { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; }
+  </style></defs>
+  <rect width="1200" height="220" rx="10" fill="#080F19" />
+  <rect x="0.5" y="0.5" width="1199" height="219" rx="9.5" fill="none" stroke="#24384A" />
+  <text x="28" y="34" class="mt" fill="#94A3B8">FUSION WEIGHTS (config/settings.json)</text>
+  <rect x="28" y="52" width="570" height="32" rx="4" fill="#22D3EE" />
+  <text x="313" y="73" text-anchor="middle" class="mh" fill="#FFFFFF">Baseline Model (50%)</text>
+  <rect x="602" y="52" width="285" height="32" rx="4" fill="#14B8A6" />
+  <text x="744" y="73" text-anchor="middle" class="mh" fill="#FFFFFF">Adaptive (25%)</text>
+  <rect x="891" y="52" width="171" height="32" rx="4" fill="#A78BFA" />
+  <text x="976" y="73" text-anchor="middle" class="mh" fill="#FFFFFF">Stat (15%)</text>
+  <rect x="1066" y="52" width="106" height="32" rx="4" fill="#F59E0B" />
+  <text x="1119" y="73" text-anchor="middle" class="mh" fill="#FFFFFF">10%</text>
+  <text x="28" y="124" class="mt" fill="#F1F5F9">ALERT THRESHOLDS: Critical &lt; 0.2 (60s) · High &lt; 0.3 (120s) · Medium &lt; 0.5 (300s) · Low &lt; 0.7 (600s)</text>
+  <text x="28" y="156" class="mt" fill="#14B8A6">BASELINE RETRAIN: 7 days (min 100 samples) · ADAPTIVE WINDOW: 30 min (min 10 samples)</text>
+</svg>

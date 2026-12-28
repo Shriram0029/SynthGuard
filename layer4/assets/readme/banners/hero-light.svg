@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="l4-t l4-d">
+  <title id="l4-t">SynthGuard Layer 04 — Behavioral Intelligence &amp; Continuous Authentication</title>
+  <desc id="l4-d">80-feature behavioral biometrics, keystroke/mouse dynamics, and dual-model continuous authentication.</desc>
+  <defs><style>
+    .tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; }
+    .h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -0.6px; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 500; }
+    .p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+    .hud { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; }
+  </style></defs>
+  <rect width="1200" height="320" rx="12" fill="#FFFFFF" />
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="11.5" fill="none" stroke="#CBD5E1" />
+  <rect x="0" y="28" width="5" height="264" rx="2.5" fill="#0284C7" />
+
+  <g transform="translate(56, 0)">
+    <text x="0" y="62" class="tag" fill="#0284C7">SYNTHGUARD · LAYER 04</text>
+    <text x="0" y="116" class="h1" fill="#0F172A">Behavioral Intelligence</text>
+    <text x="0" y="154" class="sub" fill="#0D9488">80-Feature Biometrics &amp; Continuous Authentication</text>
+    <text x="0" y="192" class="p" fill="#475569">Keystroke Dynamics (22) · Mouse (20) · Session (15) · System (13) · Composite (10)</text>
+    <text x="0" y="258" class="tag" fill="#7C3AED">BASELINE + ADAPTIVE ML · FERNET ENCRYPTED SQLITE</text>
+  </g>
+
+  <!-- Keystroke Waveform & Mouse Trajectory Telemetry -->
+  <g transform="translate(848, 32)">
+    <rect width="312" height="256" rx="10" fill="#F8FAFC" stroke="#CBD5E1" />
+    <text x="16" y="24" class="hud" fill="#0284C7">BEHAVIORAL TELEMETRY</text>
+    <polyline points="20,92 48,92 60,58 72,112 84,92 116,92 128,64 140,108 152,92 196,92 208,70 220,104 232,92 290,92"
+              fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="60" cy="58" r="3.5" fill="#0D9488">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.5s" repeatCount="indefinite" />
+    </circle>
+    <path d="M 28 196 Q 96 142 156 184 T 284 156" fill="none" stroke="#7C3AED" stroke-width="2" stroke-dasharray="5 4" />
+    <circle cx="156" cy="184" r="4" fill="#7C3AED" />
+    <text x="16" y="238" class="hud" fill="#475569">INTERVAL: 60s · WINDOW: 30m</text>
+  </g>
+</svg>
