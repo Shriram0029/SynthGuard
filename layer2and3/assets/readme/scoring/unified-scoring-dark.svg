@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-labelledby="l23s-t l23s-d">
+  <title id="l23s-t">Unified Scoring Weights (ScoringWeights)</title>
+  <desc id="l23s-d">60% OSINT signals, 20% Graph signals, and 20% AI Verdict adjustment.</desc>
+  <defs><style>
+    .st { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 700; }
+    .sh { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; }
+  </style></defs>
+  <rect width="1200" height="180" rx="10" fill="#080F19" />
+  <rect x="0.5" y="0.5" width="1199" height="179" rx="9.5" fill="none" stroke="#24384A" />
+  <text x="28" y="34" class="st" fill="#94A3B8">UNIFIED SCORING ENGINE WEIGHTS (scoring_engine.py)</text>
+  <rect x="28" y="52" width="684" height="32" rx="4" fill="#22D3EE" />
+  <text x="370" y="73" text-anchor="middle" class="sh" fill="#FFFFFF">OSINT Signals (60%)</text>
+  <rect x="716" y="52" width="228" height="32" rx="4" fill="#34D399" />
+  <text x="830" y="73" text-anchor="middle" class="sh" fill="#FFFFFF">Graph (20%)</text>
+  <rect x="948" y="52" width="224" height="32" rx="4" fill="#A78BFA" />
+  <text x="1060" y="73" text-anchor="middle" class="sh" fill="#FFFFFF">AI Verdict (20%)</text>
+  <text x="28" y="122" class="st" fill="#F1F5F9">OSINT (60%): Format 12% · Temporal 12% · Cross-Ref 8% · Presence 8% · Domain 6% · Behavioral 6% · Breach 4% · Geo 4%</text>
+  <text x="28" y="148" class="st" fill="#34D399">GRAPH (20%): Connection Count 8% · Temporal Depth 8% · Diversity 4%</text>
+</svg>
