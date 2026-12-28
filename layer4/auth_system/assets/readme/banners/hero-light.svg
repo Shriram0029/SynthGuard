@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="au-t au-d">
+  <title id="au-t">SynthGuard — Continuous Behavioral Authentication Engine</title>
+  <desc id="au-d">Dual-model behavioral authentication control center with Isolation Forest baseline and rolling adaptive statistics.</desc>
+  <defs><style>
+    .tag { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; letter-spacing: 2px; }
+    .h1 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 38px; font-weight: 800; letter-spacing: -0.6px; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 18px; font-weight: 500; }
+    .p { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px; }
+    .hud { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10px; font-weight: 700; }
+  </style></defs>
+  <rect width="1200" height="320" rx="12" fill="#FFFFFF" />
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="11.5" fill="none" stroke="#CBD5E1" />
+  <rect x="0" y="28" width="5" height="264" rx="2.5" fill="#7C3AED" />
+
+  <g transform="translate(56, 0)">
+    <text x="0" y="62" class="tag" fill="#0284C7">SYNTHGUARD · AUTHENTICATION INTELLIGENCE</text>
+    <text x="0" y="116" class="h1" fill="#0F172A">Continuous Authentication Engine</text>
+    <text x="0" y="154" class="sub" fill="#7C3AED">Baseline Isolation Forest + Rolling Adaptive Statistics</text>
+    <text x="0" y="192" class="p" fill="#475569">60s Monitoring Loop · Multi-Signal Confidence Fusion · Rate-Limited Desktop Alerts</text>
+    <text x="0" y="258" class="tag" fill="#0D9488">SCIKIT-LEARN · STANDARDSCALER · PLYER · SQLITE</text>
+  </g>
+
+  <!-- Radial Authentication Decision Core -->
+  <g transform="translate(1010, 160)">
+    <circle r="108" fill="#F8FAFC" stroke="#CBD5E1" />
+    <circle r="86" fill="none" stroke="#0D9488" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="10 6">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite" />
+    </circle>
+    <circle r="62" fill="none" stroke="#7C3AED" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="6 4">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="20s" repeatCount="indefinite" />
+    </circle>
+    <circle r="34" fill="#F1F5F9" stroke="#0284C7" stroke-width="2" />
+    <text x="0" y="-4" text-anchor="middle" class="hud" fill="#0284C7">AUTH</text>
+    <text x="0" y="12" text-anchor="middle" class="hud" fill="#0F172A">CORE</text>
+  </g>
+</svg>

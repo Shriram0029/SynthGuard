@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180" width="1200" height="180" role="img" aria-labelledby="ap-t ap-d">
+  <title id="ap-t">Continuous Authentication Pipeline</title>
+  <desc id="ap-d">master_features -> Baseline + Adaptive + Stat + Rule -> Fusion -> Severity -> AlertManager.</desc>
+  <defs><style>
+    .wt { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; }
+    .wh { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 15px; font-weight: 700; }
+    .ws { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; }
+  </style></defs>
+  <rect width="1200" height="180" rx="10" fill="#101F2E" stroke="#24384A" />
+  <g transform="translate(24, 28)">
+    <rect width="248" height="124" rx="8" fill="#080F19" stroke="#24384A" />
+    <text x="16" y="30" class="wt" fill="#22D3EE">1. FEATURE INTAKE</text>
+    <text x="16" y="62" class="wh" fill="#F1F5F9">master_features</text>
+    <text x="16" y="90" class="ws" fill="#94A3B8">Latest SQLite row (60s)</text>
+  </g>
+  <line x1="272" y1="90" x2="316" y2="90" stroke="#22D3EE" stroke-width="2" />
+  <g transform="translate(316, 28)">
+    <rect width="260" height="124" rx="8" fill="#080F19" stroke="#14B8A6" stroke-opacity="0.6" />
+    <text x="16" y="30" class="wt" fill="#14B8A6">2. 4-SIGNAL SCORING</text>
+    <text x="16" y="62" class="wh" fill="#F1F5F9">Base · Adapt · Stat · Rule</text>
+    <text x="16" y="90" class="ws" fill="#94A3B8">AnomalyDetector.detect()</text>
+  </g>
+  <line x1="576" y1="90" x2="620" y2="90" stroke="#14B8A6" stroke-width="2" />
+  <g transform="translate(620, 28)">
+    <rect width="260" height="124" rx="8" fill="#080F19" stroke="#A78BFA" stroke-opacity="0.6" />
+    <text x="16" y="30" class="wt" fill="#A78BFA">3. CONFIDENCE FUSION</text>
+    <text x="16" y="62" class="wh" fill="#F1F5F9">_fuse_scores()</text>
+    <text x="16" y="90" class="ws" fill="#94A3B8">Severity: none..critical</text>
+  </g>
+  <line x1="880" y1="90" x2="924" y2="90" stroke="#A78BFA" stroke-width="2" />
+  <g transform="translate(924, 28)">
+    <rect width="252" height="124" rx="8" fill="#080F19" stroke="#F59E0B" />
+    <text x="16" y="30" class="wt" fill="#F59E0B">4. ALERT MANAGER</text>
+    <text x="16" y="62" class="wh" fill="#F1F5F9">plyer + alerts.log</text>
+    <text x="16" y="90" class="ws" fill="#94A3B8">Rate-limited notifications</text>
+  </g>
+</svg>

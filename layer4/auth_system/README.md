@@ -1,3 +1,33 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/banners/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/banners/hero-light.svg" />
+    <img alt="SynthGuard — Continuous Behavioral Authentication Engine" src="./assets/readme/banners/hero-light.svg" width="100%" />
+  </picture>
+</p>
+
+[← Back to Layer 4](../README.md) &nbsp;|&nbsp; [SynthGuard Root](../../README.md) &nbsp;|&nbsp; [Preservation Matrix](docs/PRESERVATION_MATRIX.md)
+
+---
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/architecture/auth-pipeline-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/architecture/auth-pipeline-light.svg" />
+    <img alt="Continuous Authentication Pipeline" src="./assets/readme/architecture/auth-pipeline-light.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/scoring/severity-escalation-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/readme/scoring/severity-escalation-light.svg" />
+    <img alt="Alert Severity Escalation and Rate Limits" src="./assets/readme/scoring/severity-escalation-light.svg" width="100%" />
+  </picture>
+</p>
+
+> **Implementation Note:** `BaselineModel` uses `StandardScaler` + `IsolationForest(contamination=0.1, n_estimators=100)`, while `AdaptiveModel` uses a 30-minute rolling `deque` of feature means/stds (statistical adaptation, not a neural network). Anomaly scores are heuristic confidence indicators, not calibrated identity probabilities.
+
 # Smart Behavioral Authentication System
 
 **Continuous Learning Alert System for Behavioral Anomaly Detection**
